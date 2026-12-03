@@ -119,6 +119,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .pmn span{font-size:19px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .pmn button{border:0;border-radius:999px;background:#0b1a4a;color:#fff;font:600 13px Poppins,sans-serif;padding:0 12px;min-height:36px;cursor:pointer}
 .note{margin:18px 0 0;color:var(--soft)}
+.bank{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:22px;align-items:center;background:linear-gradient(120deg,#0f2f7a,#1d4ed8);color:#fff;border-radius:26px;padding:26px;margin-bottom:18px;box-shadow:0 14px 34px -18px #1d4ed8,inset 0 0 0 2px rgba(255,210,31,.55)}
+.rec{position:absolute;top:-14px;left:24px;background:var(--yel);color:#0b1a4a;font-weight:700;font-size:13px;border-radius:999px;padding:4px 14px}
+.bkh{display:flex;align-items:center;gap:16px}
+.bkl{width:76px;height:76px;flex:none;background:#fff;border-radius:20px;display:grid;place-items:center;padding:10px}
+.bkl img{max-width:100%;max-height:100%}
+.bkh b{display:block;font-size:26px;font-weight:800;font-style:italic;line-height:1.1}
+.bkh small{display:block;opacity:.9;font-size:14px;margin-top:4px}
+.bkd{background:rgba(255,255,255,.96);color:#0b1a4a;border-radius:18px;padding:6px 16px;display:grid}
+.bkr{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #e3e8f5}
+.bkr:last-child{border-bottom:0}
+.bkr span{color:#4a5683;font-size:14px}
+.bkr strong{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.bkr button{border:0;border-radius:999px;background:#0b1a4a;color:#fff;font:600 13px Poppins,sans-serif;padding:0 12px;min-height:34px;cursor:pointer}
+.mfsh{font-size:16px;margin:8px 0 12px;color:var(--soft);font-weight:600}
+@media(max-width:820px){.bank{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bank{padding:24px 14px 14px;gap:16px}.bkd{padding:2px 12px}.bkr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.bkr span{grid-column:1/-1;font-size:13px}.bkr strong{font-size:17px;white-space:nowrap}.bkl{width:60px;height:60px}.bkh b{font-size:22px}}
 @media(max-width:1180px){.pm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.pm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan.big{grid-column:span 1}.plan.big{grid-column:span 2}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}}
@@ -163,8 +179,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <g class="flt" filter="url(#sh)">
           <rect x="8" y="54" width="150" height="54" rx="14" fill="#fff"/>
           <circle cx="34" cy="81" r="15" fill="#e2136e"/><text x="34" y="86" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">৳</text>
-          <text x="56" y="77" font-size="11" font-weight="700" fill="#0b1a4a">bKash · Nagad</text>
-          <text x="56" y="93" font-size="9.5" fill="#4a5683">Upay · Rocket</text>
+          <text x="56" y="77" font-size="11" font-weight="700" fill="#0b1a4a">Bank · bKash</text>
+          <text x="56" y="93" font-size="9.5" fill="#4a5683">Nagad · Upay · Rocket</text>
         </g>
         <g class="flt d2" filter="url(#sh)">
           <rect x="268" y="128" width="146" height="54" rx="14" fill="#fff"/>
@@ -201,7 +217,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="sub">Four simple steps, usually done the same day.</p>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Plan বাছুন</h3><p>Pick the subscription you need from the plans above.</p></div>
-    <div class="step"><div class="n">2</div><h3>Payment করুন</h3><p>Send Money to our bKash, Upay, Nagad or Rocket number below.</p></div>
+    <div class="step"><div class="n">2</div><h3>Payment করুন</h3><p>Bank transfer to our Prime Bank account (preferred), or Send Money by bKash, Upay, Nagad or Rocket.</p></div>
     <div class="step"><div class="n">3</div><h3>Order দিন</h3><p>Fill the form with your email, the number you paid from and the Transaction ID, then send it on WhatsApp.</p></div>
     <div class="step"><div class="n">4</div><h3>Active হয়ে যাবে</h3><p>We activate the plan on your personal mail and confirm with you.</p></div>
   </div>
@@ -209,9 +225,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section class="band" id="payment"><div class="wrap">
   <h2 class="sec">Payment Methods</h2>
-  <p class="sub bn">নিচের যেকোনো নাম্বারে <b>Send Money</b> করুন, তারপর Order form এ টাকা পাঠানো নাম্বার ও Transaction ID দিন।</p>
+  <p class="sub bn">Prime Bank এ Transfer করুন (Recommended) অথবা নিচের যেকোনো নাম্বারে <b>Send Money</b> করুন। তারপর Order form এ যেখান থেকে টাকা পাঠিয়েছেন সেটি ও Transaction ID দিন।</p>
+  <div class="bank">
+    <span class="rec">★ Recommended</span>
+    <div class="bkh"><div class="bkl"><img src="img/primebank.png?v=1" alt="Prime Bank logo"></div><div><b>Prime Bank PLC.</b><small>Bank transfer · Preferred method</small><small class="bn">ব্যাংক ট্রান্সফার করলে Order দ্রুত Confirm হয়।</small></div></div>
+    <div class="bkd">
+      <div class="bkr"><span>Account no.</span><strong>2165213019363</strong><button type="button" data-copy="2165213019363">Copy</button></div>
+      <div class="bkr"><span>Account name</span><strong>MD. AL AMIN</strong><button type="button" data-copy="MD. AL AMIN">Copy</button></div>
+      <div class="bkr"><span>Bank</span><strong>Prime Bank PLC.</strong><i></i></div>
+      <div class="bkr"><span>Branch</span><strong>Bashundhara Branch</strong><i></i></div>
+      <div class="bkr"><span>Routing no.</span><strong>170260554</strong><button type="button" data-copy="170260554">Copy</button></div>
+    </div>
+  </div>
+  <p class="mfsh">Or pay by mobile banking</p>
   <div class="pm" id="pm"></div>
-  <p class="note">Personal number, Send Money only. Please do not use Cash Out or Payment.</p>
+  <p class="note">Mobile banking numbers are personal: Send Money only. Please do not use Cash Out or Payment.</p>
 </div></section>
 
 <section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap order">
@@ -224,11 +252,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p style="margin:0;font-weight:600">Duration: 1 month <span class="bn" style="font-weight:500;color:var(--soft)">(সব প্যাক শুধু 1 মাসের জন্য)</span></p>
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
       <label>Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
-      <label>Payment method<select id="method"><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select></label>
+      <label>Payment method<select id="method"><option value="Bank transfer">Bank transfer (Prime Bank) · Recommended</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select></label>
       <div class="sum"><span>Total</span><b id="total">৳2,720</b></div>
-      <p style="margin:0;font-size:14px;color:var(--soft)">Send Money to <b id="payno">01795570892</b> (<span id="payname">bKash</span>)</p>
-      <label>যে নাম্বার থেকে টাকা পাঠিয়েছেন<input id="sender" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="14"></label>
-      <label>Transaction ID (TrxID)<input id="trx" autocomplete="off" autocapitalize="characters" placeholder="e.g. 9BX7K2M4QP" maxlength="24"></label>
+      <p style="margin:0;font-size:14px;color:var(--soft)">Pay to <b id="payno">2165213019363</b> (<span id="payname">Bank transfer</span>)</p>
+      <label><span id="senderL">যে Account থেকে টাকা পাঠিয়েছেন</span><input id="sender" inputmode="numeric" autocomplete="off" placeholder="Your bank account number" maxlength="24"></label>
+      <label><span id="trxL">Transaction / Reference ID</span><input id="trx" autocomplete="off" autocapitalize="characters" placeholder="e.g. 9BX7K2M4QP" maxlength="24"></label>
       <p class="err" id="err" hidden></p>
       <button class="btn pri" type="submit">Prepare WhatsApp order</button>
       <div class="ready" id="ready" hidden>
@@ -250,7 +278,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <span class="opsic"><img src="img/uiu.png?v=1" alt="United International University logo"></span>
       <p class="bn">Nexora AI পরিচালনা করেন United International University (UIU) এর একজন EEE শিক্ষার্থী।</p>
     </div>
-    <a class="paylink" href="#payment"><span>Payment numbers →</span><span class="pls"><img src="img/bkash.png?v=2" alt="bKash"><img src="img/nagad.png?v=2" alt="Nagad"><img src="img/rocket.png?v=2" alt="Rocket"><img src="img/upay.png?v=2" alt="Upay"></span></a>
+    <a class="paylink" href="#payment"><span>Payment details →</span><span class="pls"><img src="img/primebank.png?v=1" alt="Prime Bank"><img src="img/bkash.png?v=2" alt="bKash"><img src="img/nagad.png?v=2" alt="Nagad"><img src="img/rocket.png?v=2" alt="Rocket"><img src="img/upay.png?v=2" alt="Upay"></span></a>
     <h3 class="faqh" id="faq">Common questions</h3>
     <div>
       <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
@@ -269,7 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script>
 {
 const WA = "8801995898170";
-const PAY = {bKash:"01795570892",Upay:"01795570892",Nagad:"01995898170",Rocket:"01995898170"};
+const PAY = {"Bank transfer":"2165213019363",bKash:"01795570892",Upay:"01795570892",Nagad:"01995898170",Rocket:"01995898170"};
 const ico = {
   gpt:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 9.5a4 4 0 0 1 8 0M8 14.5a4 4 0 0 0 8 0M12 3v18"/></svg>',
   claude:'<svg width="30" height="30" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>',
@@ -307,7 +335,11 @@ $("plan").innerHTML = plans.map(p => `<option value="${p.id}">${p.name} ${p.tag}
 const upd = () => {
   const p = plans.find(x => x.id === $("plan").value);
   $("total").textContent = tk(p.price * +$("months").value);
-  $("payname").textContent = $("method").value; $("payno").textContent = PAY[$("method").value];
+  const mth = $("method").value, isB = mth === "Bank transfer";
+  $("payname").textContent = isB ? "Prime Bank, MD. AL AMIN, Bashundhara Branch" : mth; $("payno").textContent = PAY[mth];
+  $("senderL").textContent = isB ? "যে Account থেকে টাকা পাঠিয়েছেন" : "যে নাম্বার থেকে টাকা পাঠিয়েছেন";
+  $("sender").placeholder = isB ? "Your bank account number" : "01XXXXXXXXX";
+  $("trxL").textContent = isB ? "Transaction / Reference ID" : "Transaction ID (TrxID)";
   $("ready").hidden = true;
 };
 document.addEventListener("click", e => {
@@ -320,14 +352,16 @@ document.addEventListener("click", e => {
 $("f").addEventListener("submit", e => {
   e.preventDefault();
   const name = $("name").value.trim(), email = $("email").value.trim();
-  const sender = $("sender").value.replace(/[\s-]/g,"").replace(/^\+?88/,""), trx = $("trx").value.trim().toUpperCase();
+  const isB = $("method").value === "Bank transfer";
+  const sender = isB ? $("sender").value.replace(/[\s-]/g,"") : $("sender").value.replace(/[\s-]/g,"").replace(/^\+?88/,""), trx = $("trx").value.trim().toUpperCase();
   const err = !name ? "Please write your name." : !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
-    : !/^01[3-9]\d{8}$/.test(sender) ? "যে নাম্বার থেকে টাকা পাঠিয়েছেন সেটি সঠিকভাবে লিখুন (01XXXXXXXXX)।"
-    : !/^[A-Z0-9]{6,20}$/.test(trx) ? "সঠিক Transaction ID লিখুন (শুধু অক্ষর ও সংখ্যা)।" : "";
+    : isB && !/^\d{6,20}$/.test(sender) ? "যে Account থেকে টাকা পাঠিয়েছেন সেই Account নাম্বার লিখুন (শুধু সংখ্যা)।"
+    : !isB && !/^01[3-9]\d{8}$/.test(sender) ? "যে নাম্বার থেকে টাকা পাঠিয়েছেন সেটি সঠিকভাবে লিখুন (01XXXXXXXXX)।"
+    : !/^[A-Z0-9\-\/]{4,30}$/.test(trx) ? "সঠিক Transaction ID লিখুন (শুধু অক্ষর ও সংখ্যা)।" : "";
   $("err").textContent = err; $("err").hidden = !err;
   if (err) return;
   const p = plans.find(x => x.id === $("plan").value), m = +$("months").value;
-  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${$("method").value} (${PAY[$("method").value]})\nSent from: ${sender}\nTrxID: ${trx}`;
+  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${isB ? "Bank transfer, Prime Bank A/C 2165213019363" : $("method").value + " (" + PAY[$("method").value] + ")"}\nSent from: ${sender}\nTrxID: ${trx}`;
   $("msg").innerText = text;
   $("walink").href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   $("ready").hidden = false;
