@@ -92,6 +92,18 @@ summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0;color:var(--soft)}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.pm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pmc{border-radius:22px;padding:20px;color:#fff;background:var(--c);display:grid;gap:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.pmh{display:flex;align-items:center;gap:12px}
+.pml{width:52px;height:52px;flex:none;border-radius:16px;background:#fff;color:var(--c2,var(--c));display:grid;place-items:center;font-weight:800;font-size:24px;font-style:italic}
+.pmh b{font-size:24px;font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1.1}
+.pmh small{display:block;font-size:13px;opacity:.9}
+.pmn{background:rgba(255,255,255,.95);color:#0b1a4a;border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pmn span{font-size:19px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pmn button{border:0;border-radius:999px;background:#0b1a4a;color:#fff;font:600 13px Poppins,sans-serif;padding:0 12px;min-height:36px;cursor:pointer}
+.note{margin:18px 0 0;color:var(--soft)}
+@media(max-width:900px){.pm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.pm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan.big{grid-column:span 1}.plan.big{grid-column:span 2}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.nav nav{display:none}}
 @media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}.plan.big{grid-column:span 1}.warranty{grid-template-columns:minmax(0,1fr);text-align:left}.steps{grid-template-columns:minmax(0,1fr)}.trust strong{font-size:18px}}
@@ -101,7 +113,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <body>
 <header><div class="nav">
   <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs><path d="M6 34V8l20 22V6h8v28h-6L14 16v18z" fill="url(#lg)"/><path d="M33 1l1.5 3.5L38 6l-3.5 1.5L33 11l-1.5-3.5L28 6l3.5-1.5z" fill="#ffd21f"/></svg><span>Nexora <b>AI</b></span></a>
-  <nav><a href="#plans">Plans</a><a href="#how">কিভাবে কিনবেন</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#plans">Plans</a><a href="#how">কিভাবে কিনবেন</a><a href="#payment">Payment</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <a class="btn pri" href="#order">Order now</a>
 </div></header>
 
@@ -134,8 +146,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="step"><div class="n">3</div><h3>Order দিন</h3><p>Fill the form with your email, the number you paid from and the Transaction ID, then send it on WhatsApp.</p></div>
     <div class="step"><div class="n">4</div><h3>Active হয়ে যাবে</h3><p>We activate the plan on your personal mail and confirm with you.</p></div>
   </div>
-  <div class="pay"><span>bKash: <b>01795570892</b></span><span>Upay: <b>01795570892</b></span><span>Nagad: <b>01995898170</b></span><span>Rocket: <b>01995898170</b></span></div>
-  <p class="sub bn" style="margin:12px 0 0">সব নাম্বারে Send Money করুন। Payment এর পর Transaction ID WhatsApp এ পাঠান।</p>
+</div></section>
+
+<section class="band" id="payment"><div class="wrap">
+  <h2 class="sec">Payment Methods</h2>
+  <p class="sub bn">নিচের যেকোনো নাম্বারে <b>Send Money</b> করুন, তারপর Order form এ টাকা পাঠানো নাম্বার ও Transaction ID দিন।</p>
+  <div class="pm" id="pm"></div>
+  <p class="note">Personal number, Send Money only. Please do not use Cash Out or Payment.</p>
 </div></section>
 
 <section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap order">
@@ -205,6 +222,17 @@ const plans = [
 ];
 const tk = n => "৳" + n.toLocaleString("en-US");
 const $ = id => document.getElementById(id);
+const PM = [
+  {n:"bKash",l:"b",c:"#e2136e"},
+  {n:"Nagad",l:"N",c:"linear-gradient(140deg,#ed1c24,#f7941d)",c2:"#ed1c24"},
+  {n:"Rocket",l:"R",c:"#8c3494"},
+  {n:"Upay",l:"U",c:"linear-gradient(140deg,#0b4ea2,#1d64c8)",c2:"#0b4ea2"}
+];
+$("pm").innerHTML = PM.map(m => `
+  <div class="pmc" style="--c:${m.c};--c2:${m.c2||m.c}">
+    <div class="pmh"><div class="pml">${m.l}</div><div><b>${m.n}</b><small>Personal · Send Money</small></div></div>
+    <div class="pmn"><span>${PAY[m.n]}</span><button type="button" data-copy="${PAY[m.n]}">Copy</button></div>
+  </div>`).join("");
 $("plans").innerHTML = plans.map(p => `
   <article class="plan${p.big?" big":""}" style="--g:${p.g};--glow:${p.glow}">
     ${p.pop?'<div class="crown">♛ Most Popular</div>':""}
@@ -221,6 +249,8 @@ const upd = () => {
   $("ready").hidden = true;
 };
 document.addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]");
+  if (c) { navigator.clipboard.writeText(c.dataset.copy).then(() => { c.textContent = "Copied"; setTimeout(() => c.textContent = "Copy", 1500); }).catch(() => { c.textContent = "Copy failed"; }); return; }
   const b = e.target.closest("[data-plan]");
   if (b) { $("plan").value = b.dataset.plan; upd(); }
 });
