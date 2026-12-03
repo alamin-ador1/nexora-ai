@@ -268,6 +268,19 @@ details p{margin:8px 0 0;color:var(--soft)}
 @media(prefers-reduced-motion:no-preference){
 .plan{transition:transform .25s,box-shadow .25s}.plan:hover{transform:translateY(-6px)}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
+.rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.sec.rv{transform:translateX(-24px)}.sec.rv.in{transform:none}
+.fbfab{animation:fabin .6s .6s cubic-bezier(.3,1.6,.5,1) backwards,wig 6s 3s ease-in-out infinite}
+.wafab{animation:fabin .6s .4s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes fabin{from{opacity:0;transform:translateX(90px) scale(.4)}}
+@keyframes wig{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-14deg)}96%{transform:rotate(12deg)}}
+#total.bump{animation:bump .45s ease-out}
+@keyframes bump{40%{transform:scale(1.18);color:var(--blue2)}}
+#total{display:inline-block}
+.badges li{animation:up .6s ease-out backwards}.badges li:nth-child(2){animation-delay:.32s}.badges li:nth-child(3){animation-delay:.44s}.badges li:nth-child(1){animation-delay:.2s}
+.badges svg{transition:transform .3s}.badges li:hover svg{transform:scale(1.2) rotate(-8deg)}
+.fpay img{transition:transform .2s}.fpay img:hover{transform:translateY(-3px) scale(1.06)}
 @keyframes pop{from{opacity:0;transform:scale(.92)}}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
 @keyframes shine{to{background-position:200% 0}}
@@ -707,6 +720,23 @@ $("f").addEventListener("submit", e => {
   window.location.href = $("walink").href;
 });
 upd();
+let lastTotal = $("total").textContent;
+new MutationObserver(() => { const t = $("total").textContent; if (t !== lastTotal) { lastTotal = t; const el = $("total"); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); } }).observe($("total"), {childList:true, characterData:true, subtree:true});
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const groups = [".sec", ".sub", ".gi", ".wi", ".step", "#faq details", ".fstep", ".fbrand", ".fcol"];
+  const vh = innerHeight;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el); el.classList.add("in");
+    setTimeout(() => el.classList.remove("rv", "in"), 900 + parseFloat(el.style.getPropertyValue("--d") || 0) * 1000);
+  }), {rootMargin: "0px 0px -8% 0px"});
+  groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
+    if (el.closest(".hero") || el.getBoundingClientRect().top < vh) return;
+    const sib = [...el.parentElement.children].filter(x => x.matches(sel)).indexOf(el);
+    el.style.setProperty("--d", (Math.min(sib, 6) * 0.08).toFixed(2) + "s");
+    el.classList.add("rv"); io.observe(el);
+  }));
+}
 }
 </script>
 </body>
