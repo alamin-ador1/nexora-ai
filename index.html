@@ -461,7 +461,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     <div class="price"><b>৳300</b><small>1 month validity</small></div>
     <p class="best"><span>Best for</span>Trying AI • Light use</p>
     <ul><li>Lowest price</li><li>We give you the login email &amp; OTP</li><li>No email needed from you</li></ul>
-    <p class="warn">⚠ Shared with other users:<br>• Your chats may be visible to them<br>• Usage limits can run out sooner</p>
+    <p class="warn">⚠ Shared with other users:<br>• Your chats may be visible to them<br>• Usage limits can run out sooner<br>• No objection accepted for limit issues</p>
     <a class="btn" href="#order" data-plan="gptshared" aria-label="Order ChatGPT Shared Account">Order now</a>
   </article><!--/plans--></div>
   <div class="pnav" id="pnav" aria-label="Plan carousel controls"><button type="button" class="parr" data-dir="-1" aria-label="Previous plan">‹</button><div class="pdots" id="pdots"></div><button type="button" class="parr" data-dir="1" aria-label="Next plan">›</button></div>
@@ -523,7 +523,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     <div>
       <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
       <details><summary>Warranty কি?</summary><p>If the plan stops working during the paid period, we fix it or replace it at no extra cost.</p></details>
-      <details><summary>Shared Account মানে কি?</summary><p>You use one account together with a few other users. You only pay; we send you the login email and OTP on WhatsApp. It is the lowest price option, but your chats may be visible to the other users. Because several people use the same account, the message and usage limits can run out sooner, and you may need to wait until they reset.</p></details>
+      <details><summary>Shared Account মানে কি?</summary><p>You use one account together with a few other users. You only pay; we send you the login email and OTP on WhatsApp. It is the lowest price option, but your chats may be visible to the other users. Because several people use the same account, the message and usage limits can run out sooner, and you may need to wait until they reset. No objection is accepted for limit issues.</p></details>
       <details><summary>কতক্ষণে Active হয়?</summary><p>Usually activated within a few hours after payment confirmation.</p></details>
       <details><summary>Payment করার পর কী করতে হবে?</summary><p class="bn">Order form এ Transaction ID দিয়ে "অর্ডার কনফার্ম করুন" চাপুন। WhatsApp এ order চলে আসবে, আমরা payment verify করে activation শুরু করব।</p></details>
     </div>
@@ -546,7 +546,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <li>রিফান্ড যে মাধ্যমে টাকা পাঠিয়েছিলেন সেই মাধ্যমেই ফেরত দেওয়া হয়।</li></ul>
       <h4>5. Shared Account</h4>
       <ul><li>একটি অ্যাকাউন্ট কয়েকজন মিলে ব্যবহার করে, তাই আপনার চ্যাট অন্যরা দেখতে পারে। ব্যক্তিগত বা গোপন তথ্য লিখবেন না।</li>
-      <li>অনেকে একসাথে ব্যবহার করে বলে Message/Usage Limit তাড়াতাড়ি শেষ হতে পারে। Limit শেষ হলে Reset হওয়া পর্যন্ত অপেক্ষা করতে হবে। এটা Warranty এর আওতায় পড়ে না।</li>
+      <li>অনেকে একসাথে ব্যবহার করে বলে Message/Usage Limit তাড়াতাড়ি শেষ হতে পারে। Limit শেষ হলে Reset হওয়া পর্যন্ত অপেক্ষা করতে হবে। Limit সংক্রান্ত কোনো অভিযোগ বা আপত্তি গ্রহণ করা হবে না।</li>
       <li>Shared Account এর পাসওয়ার্ড বা সেটিংস পরিবর্তন করবেন না।</li></ul>
       <h4>6. অন্যান্য</h4>
       <ul><li>Nexora AI একটি স্বাধীন রিসেলার। OpenAI, Anthropic বা xAI এর সাথে আমাদের কোনো সম্পর্ক নেই।</li>
@@ -568,7 +568,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <p style="margin:0;font-weight:600">Duration: <span id="dur">1 month</span></p>
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
       <label id="emailBox">Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
-      <p class="shnote" id="shNote" hidden>Shared Account এ আপনার Email লাগবে না। Payment এর পর আমরা WhatsApp এ Login Email ও OTP দিয়ে দেব। মনে রাখবেন: Shared হওয়ায় Usage Limit তাড়াতাড়ি শেষ হতে পারে।</p>
+      <p class="shnote" id="shNote" hidden>Shared Account এ আপনার Email লাগবে না। Payment এর পর আমরা WhatsApp এ Login Email ও OTP দিয়ে দেব। মনে রাখবেন: Shared হওয়ায় Usage Limit তাড়াতাড়ি শেষ হতে পারে, এ নিয়ে কোনো আপত্তি গ্রহণ করা হবে না।</p>
       </div>
       <div class="fstep">
       <h3 class="fs"><i>2</i>Payment</h3>
@@ -645,7 +645,7 @@ const plans = [
   {id:"claudeyear",name:"Claude",tag:"Pro · 1 Year",price:27000,big:true,bankOnly:true,icon:"claude",dur:"12 months",badge:"Save ৳5,640",g:"linear-gradient(140deg,#1e1b4b,#4338ca)",glow:"#4338ca",best:"Long-term Claude users who want to save",f:["All Claude Pro features for 12 months","Pay once, no monthly renewal","Save ৳5,640 vs paying monthly","Full warranty for the whole year"]},
   {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",best:"Daily chat • Study",f:["Unlimited chat with GPT-6 Luna","More uploads, images & voice than free","Projects & memory · may show ads"]},
   {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",best:"X creators • Image & video",f:["Grok + Grok Bot + Cursor + X Premium","More chat, voice, image & video","Blue checkmark on X"]},
-  {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,budget:true,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",best:"Trying AI • Light use",f:["Lowest price","We give you the login email & OTP","No email needed from you"],warn:"Shared with other users:<br>• Your chats may be visible to them<br>• Usage limits can run out sooner"}
+  {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,budget:true,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",best:"Trying AI • Light use",f:["Lowest price","We give you the login email & OTP","No email needed from you"],warn:"Shared with other users:<br>• Your chats may be visible to them<br>• Usage limits can run out sooner<br>• No objection accepted for limit issues"}
 ];
 const tk = n => "৳" + n.toLocaleString("en-US");
 const $ = id => document.getElementById(id);
