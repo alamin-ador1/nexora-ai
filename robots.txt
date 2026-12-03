@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alamin-ador1.github.io/subscription-/sitemap.xml
