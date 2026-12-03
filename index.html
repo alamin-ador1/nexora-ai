@@ -42,11 +42,11 @@
    COLOUR white/ice ground, ink navy #0b1a4a, brand blue #1d4ed8, warranty yellow #ffd21f
    TYPE Poppins 800 italic display + Poppins / Hind Siliguri text
    LAYOUT title across the top, plans grid directly under it; phone: title, tiles stacked, order sheet */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#060b1f);--card:light-dark(#ffffff,#0f1733);--ink:light-dark(#0b1a4a,#eef2ff);--soft:light-dark(#4a5683,#a8b3d8);--line:light-dark(#dbe3f7,#22305e);--blue:#1d4ed8;--blue2:#3b82f6;--yel:#ffd21f;--wa:#16a34a}
+:root{color-scheme:light dark;--bg:light-dark(#e9efff,#060b1f);--page:light-dark(linear-gradient(165deg,#dfe8ff 0%,#ece6ff 45%,#e2f1ff 100%),linear-gradient(#060b1f,#060b1f));--card:light-dark(#ffffff,#0f1733);--ink:light-dark(#0b1a4a,#eef2ff);--soft:light-dark(#4a5683,#a8b3d8);--line:light-dark(#dbe3f7,#22305e);--blue:#1d4ed8;--blue2:#3b82f6;--yel:#ffd21f;--wa:#16a34a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);background-image:var(--page);background-attachment:fixed;color:var(--ink);font:16px/1.6 Poppins,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
 .bn{font-family:"Hind Siliguri",Poppins,sans-serif}
 a{color:inherit}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
