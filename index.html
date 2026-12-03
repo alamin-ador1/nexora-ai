@@ -104,7 +104,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .pmn span{font-size:19px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .pmn button{border:0;border-radius:999px;background:#0b1a4a;color:#fff;font:600 13px Poppins,sans-serif;padding:0 12px;min-height:36px;cursor:pointer}
 .note{margin:18px 0 0;color:var(--soft)}
-@media(max-width:900px){.pm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.pm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.pm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan.big{grid-column:span 1}.plan.big{grid-column:span 2}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.nav nav{display:none}}
@@ -160,11 +160,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap order">
   <div>
     <h2 class="sec">Order your plan</h2>
-    <p class="sub">Fill this in and tap the button. Your order goes to us on WhatsApp, and we reply with payment details.</p>
+    <p class="sub">Send Money first, then fill this in with the number you paid from and the Transaction ID. Your order goes to us on WhatsApp.</p>
     <form id="f" novalidate>
       <label>Plan<select id="plan"></select></label>
       <input type="hidden" id="months" value="1">
-      <p style="margin:0;font-weight:600">Duration: 1 month <span class="bn" style="font-weight:500;color:var(--soft)">(সব প্যাক শুধু ১ মাসের জন্য)</span></p>
+      <p style="margin:0;font-weight:600">Duration: 1 month <span class="bn" style="font-weight:500;color:var(--soft)">(সব প্যাক শুধু 1 মাসের জন্য)</span></p>
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
       <label>Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
       <label>Payment method<select id="method"><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select></label>
