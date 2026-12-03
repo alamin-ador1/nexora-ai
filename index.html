@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nexora AI Subscriptions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a shop front that sells, bright but tidy
+   IDEA the Nexora price poster turned into a live counter: glossy plan tiles you tap to order
+   PICTURE the five plan tiles themselves, large, in their poster colours, Claude Pro crowned
+   COLOUR white/ice ground, ink navy #0b1a4a, brand blue #1d4ed8, warranty yellow #ffd21f
+   TYPE Poppins 800 italic display + Poppins / Hind Siliguri text
+   LAYOUT title across the top, plans grid directly under it; phone: title, tiles stacked, order sheet */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#060b1f);--card:light-dark(#ffffff,#0f1733);--ink:light-dark(#0b1a4a,#eef2ff);--soft:light-dark(#4a5683,#a8b3d8);--line:light-dark(#dbe3f7,#22305e);--blue:#1d4ed8;--blue2:#3b82f6;--yel:#ffd21f;--wa:#16a34a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+.bn{font-family:"Hind Siliguri",Poppins,sans-serif}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--blue2)}
+.nav nav{display:flex;gap:22px;font-weight:500;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--soft)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;font:600 15px Poppins,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--blue);color:#fff}
+.btn.pri:hover{background:#1e40af}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.hero{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--blue2) 22%,transparent),transparent 60%),radial-gradient(90% 80% at 100% 10%,color-mix(in srgb,#7c3aed 14%,transparent),transparent 60%);padding-bottom:24px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+h1{font-style:italic;font-weight:800;font-size:clamp(38px,5.6vw,64px);line-height:1.05;letter-spacing:-.025em;margin:0}
+h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:0 .3em .05em;border-radius:.35em;transform:skew(-6deg)}
+.lead{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:34em}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.trust strong{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.trust small{color:var(--soft);font-size:13px}
+.plans{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:36px}
+.plan{grid-column:span 2;position:relative;border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -14px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.25);background:var(--g)}
+.plan.big{grid-column:span 3;padding:28px}
+.plan .hd{display:flex;align-items:center;gap:12px}
+.ic{width:48px;height:48px;flex:none;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.plan h3{margin:0;font-size:22px;font-weight:700;line-height:1.15;font-style:italic}
+.tag{display:inline-block;margin-top:4px;background:#fff;color:#0b1a4a;border-radius:999px;font-size:13px;font-weight:700;padding:1px 10px}
+.price{background:rgba(255,255,255,.94);color:#0b1a4a;border-radius:18px;padding:12px 16px;text-align:center}
+.price b{display:block;font-size:clamp(32px,4vw,44px);font-weight:800;font-style:italic;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.big .price b{font-size:clamp(40px,5vw,58px)}
+.price small{font-weight:600;font-size:14px}
+.plan ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px;flex:1}
+.plan li::before{content:"✓ ";font-weight:700}
+.plan .btn{background:#fff;color:#0b1a4a;width:100%}
+.plan .btn:hover{background:var(--yel)}
+.crown{position:absolute;top:-16px;right:24px;background:var(--yel);color:#0b1a4a;font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px;box-shadow:0 4px 14px -4px rgba(0,0,0,.35)}
+.warranty{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(100deg,#0b2a8a,#1d4ed8);color:#fff;border-radius:28px;padding:22px 28px;margin-top:28px}
+.warranty h2{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1;font-style:italic;font-weight:800}
+.warranty h2 em{color:var(--yel);font-style:inherit}
+.warranty p{margin:4px 0 0;color:#dbe6ff}
+h2.sec{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;font-style:italic}
+.sub{color:var(--soft);margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step .n{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.step h3{margin:0 0 4px;font-size:17px}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pay span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,select{font:16px Poppins,sans-serif;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{outline:2px solid var(--blue2);outline-offset:1px}
+.sum{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:14px;font-weight:600}
+.sum b{font-size:28px;font-style:italic;font-weight:800}
+.err{color:#dc2626;font-size:14px;margin:0}
+.ready{background:color-mix(in srgb,var(--wa) 12%,var(--card));border:1px solid color-mix(in srgb,var(--wa) 40%,var(--line));border-radius:16px;padding:16px;display:grid;gap:10px}
+.ready p{margin:0;font-size:15px}
+.contact{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:12px 0 0}
+.contact dt{color:var(--soft)}.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+details+details{margin-top:10px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan.big{grid-column:span 1}.plan.big{grid-column:span 2}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.nav nav{display:none}}
+@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}.plan.big{grid-column:span 1}.warranty{grid-template-columns:minmax(0,1fr);text-align:left}.steps{grid-template-columns:minmax(0,1fr)}.trust strong{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.plan{transition:transform .2s}.plan:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs><path d="M6 34V8l20 22V6h8v28h-6L14 16v18z" fill="url(#lg)"/><path d="M33 1l1.5 3.5L38 6l-3.5 1.5L33 11l-1.5-3.5L28 6l3.5-1.5z" fill="#ffd21f"/></svg><span>Nexora <b>AI</b></span></a>
+  <nav><a href="#plans">Plans</a><a href="#how">কিভাবে কিনবেন</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="btn pri" href="#order">Order now</a>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Premium <span>AI Subscriptions</span></h1>
+      <p class="lead">Get your favorite AI tools at the best price. <span class="bn">আপনার নিজের Personal Mail এ Active করে দেওয়া হবে।</span></p>
+    </div>
+    <div class="trust">
+      <div><strong>Full</strong><small>Warranty on every account</small></div>
+      <div><strong>bKash</strong><small>Nagad &amp; Rocket accepted</small></div>
+      <div><strong>Fast</strong><small>Activation after payment</small></div>
+    </div>
+  </div>
+  <div class="plans" id="plans"></div>
+  <div class="warranty">
+    <svg width="64" height="72" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v20c0 18-12 31-28 38C16 63 4 50 4 32V12z" fill="#ffd21f"/><path d="M32 9 53 17v15c0 14-9 25-21 31C20 57 11 46 11 32V17z" fill="#1d4ed8"/><path d="m20 36 8 8 17-18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h2>All accounts are <em>Full Warranty</em></h2><p class="bn">মেয়াদের মধ্যে কোনো সমস্যা হলে আমরা ঠিক করে দেব বা রিপ্লেস করে দেব।</p></div>
+    <a class="btn" style="background:var(--yel);color:#0b1a4a" href="#order">Order now</a>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2 class="sec">কিভাবে কিনবেন</h2>
+  <p class="sub">Four simple steps, usually done the same day.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Plan বাছুন</h3><p>Pick the subscription you need from the plans above.</p></div>
+    <div class="step"><div class="n">2</div><h3>Order দিন</h3><p>Fill the order form with your email; it opens WhatsApp with your order.</p></div>
+    <div class="step"><div class="n">3</div><h3>Payment করুন</h3><p>Send the amount by bKash, Nagad or Rocket and share the transaction ID.</p></div>
+    <div class="step"><div class="n">4</div><h3>Active হয়ে যাবে</h3><p>We activate the plan on your personal mail and confirm with you.</p></div>
+  </div>
+  <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Bank transfer</span></div>
+</div></section>
+
+<section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap order">
+  <div>
+    <h2 class="sec">Order your plan</h2>
+    <p class="sub">Fill this in and tap the button. Your order goes to us on WhatsApp, and we reply with payment details.</p>
+    <form id="f" novalidate>
+      <label>Plan<select id="plan"></select></label>
+      <label>Months<select id="months"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></label>
+      <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
+      <label>Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
+      <label>Payment method<select id="method"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank transfer</option></select></label>
+      <div class="sum"><span>Total</span><b id="total">৳2,720</b></div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn pri" type="submit">Prepare WhatsApp order</button>
+      <div class="ready" id="ready" hidden>
+        <p id="msg"></p>
+        <a class="btn wa" id="walink" href="#" target="_blank" rel="noopener">Open WhatsApp to send</a>
+        <p style="font-size:13px;color:var(--soft)">If WhatsApp does not open, message us at the number in Contact with the text above.</p>
+      </div>
+    </form>
+  </div>
+  <div class="contact" id="contact">
+    <h2 class="sec" style="font-size:28px">Contact</h2>
+    <p class="sub" style="margin:0">Questions before buying? Reach us any day, 10am to 11pm.</p>
+    <dl>
+      <dt>WhatsApp</dt><dd id="waText">+880 1700-000000</dd>
+      <dt>Email</dt><dd>support@nexora-ai.example</dd>
+      <dt>Facebook</dt><dd>facebook.com/nexoraai</dd>
+    </dl>
+    <p style="font-size:13px;color:var(--soft);margin:16px 0 0">Sample contact details. Replace them with your real number and pages.</p>
+    <div id="faq" style="margin-top:24px">
+      <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
+      <details><summary>Warranty কি?</summary><p>If the plan stops working during the paid period, we fix it or replace it at no extra cost.</p></details>
+      <details><summary>Shared Account মানে কি?</summary><p>You use one account together with a few other users. It is the lowest price option; your chats may be visible to the other users.</p></details>
+      <details><summary>কতক্ষণে Active হয়?</summary><p>Usually within a few hours of payment confirmation.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <span>© 2026 Nexora AI · Premium AI Subscriptions</span>
+  <span>Nexora AI is an independent reseller, not affiliated with OpenAI, Anthropic or xAI.</span>
+</div></footer>
+
+<script>
+{
+const WA = "8801700000000"; // sample number, replace with your WhatsApp
+const ico = {
+  gpt:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 9.5a4 4 0 0 1 8 0M8 14.5a4 4 0 0 0 8 0M12 3v18"/></svg>',
+  claude:'<svg width="30" height="30" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>',
+  grok:'<svg width="30" height="30" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 4l14 16M19 4l-6 7M5 20l5-6"/></svg>'
+};
+const plans = [
+  {id:"claude",name:"Claude",tag:"Pro",price:2720,big:true,pop:true,icon:"claude",g:"linear-gradient(140deg,#4c1d95,#7c3aed)",glow:"#7c3aed",f:["Personal mail e active","More usage than free","Full warranty"]},
+  {id:"gptplus",name:"ChatGPT",tag:"Plus",price:2700,big:true,icon:"gpt",g:"linear-gradient(140deg,#065f46,#10a37f)",glow:"#10a37f",f:["Personal mail e active","Advanced models & image tools","Full warranty"]},
+  {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",f:["Budget plan","Higher limits than free"]},
+  {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",f:["Personal mail e active","Full warranty"]},
+  {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",f:["Lowest price","Shared with other users"]}
+];
+const tk = n => "৳" + n.toLocaleString("en-US");
+const $ = id => document.getElementById(id);
+$("plans").innerHTML = plans.map(p => `
+  <article class="plan${p.big?" big":""}" style="--g:${p.g};--glow:${p.glow}">
+    ${p.pop?'<div class="crown">♛ Most Popular</div>':""}
+    <div class="hd"><div class="ic">${ico[p.icon]}</div><div><h3>${p.name}</h3><span class="tag">${p.tag}</span></div></div>
+    <div class="price"><b>${tk(p.price)}</b><small>/ Month</small></div>
+    <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <a class="btn" href="#order" data-plan="${p.id}">Order ${p.name} ${p.tag}</a>
+  </article>`).join("");
+$("plan").innerHTML = plans.map(p => `<option value="${p.id}">${p.name} ${p.tag} (${tk(p.price)}/month)</option>`).join("");
+const upd = () => {
+  const p = plans.find(x => x.id === $("plan").value);
+  $("total").textContent = tk(p.price * +$("months").value);
+  $("ready").hidden = true;
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-plan]");
+  if (b) { $("plan").value = b.dataset.plan; upd(); }
+});
+["plan","months","method","name","email"].forEach(id => $(id).addEventListener("input", upd));
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("name").value.trim(), email = $("email").value.trim();
+  const err = !name ? "Please write your name." : !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address." : "";
+  $("err").textContent = err; $("err").hidden = !err;
+  if (err) return;
+  const p = plans.find(x => x.id === $("plan").value), m = +$("months").value;
+  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${$("method").value}`;
+  $("msg").innerText = text;
+  $("walink").href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  $("ready").hidden = false;
+});
+upd();
+}
+</script>
+</body>
+</html>
