@@ -346,7 +346,7 @@ const upd = () => {
     <div class="bkr"><span>${mth} number</span><strong>${PAY[mth]}</strong>${cp(PAY[mth])}</div>
     <p class="pbn">Send Money only. Please do not use Cash Out or Payment.</p>`;
   $("senderL").textContent = isB ? "যে Account থেকে টাকা পাঠিয়েছেন" : "যে নাম্বার থেকে টাকা পাঠিয়েছেন";
-  $("sender").placeholder = isB ? "Your bank account number" : "01XXXXXXXXX";
+  $("sender").placeholder = isB ? "Your bank account number" : mth === "Rocket" ? "11 or 12 digit Rocket number" : "11 digit number, 01XXXXXXXXX";
   $("trxL").textContent = isB ? "Transaction / Reference ID" : "Transaction ID (TrxID)";
   $("ready").hidden = true;
 };
@@ -366,7 +366,8 @@ $("f").addEventListener("submit", e => {
   const sh = $("plan").value === "gptshared";
   const err = !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
     : isB && !/^\d{6,20}$/.test(sender) ? "যে Account থেকে টাকা পাঠিয়েছেন সেই Account নাম্বার লিখুন (শুধু সংখ্যা)।"
-    : !isB && !/^01[3-9]\d{8}$/.test(sender) ? "যে নাম্বার থেকে টাকা পাঠিয়েছেন সেটি সঠিকভাবে লিখুন (01XXXXXXXXX)।"
+    : $("method").value === "Rocket" && !/^01[3-9]\d{8,9}$/.test(sender) ? "Rocket নাম্বার ১১ বা ১২ সংখ্যার হতে হবে (01 দিয়ে শুরু)।"
+    : !isB && $("method").value !== "Rocket" && !/^01[3-9]\d{8}$/.test(sender) ? "নাম্বার ১১ সংখ্যার হতে হবে (01XXXXXXXXX)।"
     : !/^[A-Z0-9\-\/]{4,30}$/.test(trx) ? "সঠিক Transaction ID লিখুন (শুধু অক্ষর ও সংখ্যা)।" : "";
   $("err").textContent = err; $("err").hidden = !err;
   if (err) return;
