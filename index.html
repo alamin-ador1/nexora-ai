@@ -228,12 +228,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="sub bn">Prime Bank এ Transfer করুন (Recommended) অথবা নিচের যেকোনো নাম্বারে <b>Send Money</b> করুন। তারপর Order form এ যেখান থেকে টাকা পাঠিয়েছেন সেটি ও Transaction ID দিন।</p>
   <div class="bank">
     <span class="rec">★ Recommended</span>
-    <div class="bkh"><div class="bkl"><img src="img/primebank.png?v=1" alt="Prime Bank logo"></div><div><b>Prime Bank PLC.</b><small>Bank transfer · Preferred method</small><small class="bn">ব্যাংক ট্রান্সফার করলে Order দ্রুত Confirm হয়।</small></div></div>
+    <div class="bkh"><div class="bkl"><img src="img/primebank.png?v=1" alt="Prime Bank logo"></div><div><b>Prime Bank PLC.</b><small>Bank transfer · Preferred method</small></div></div>
     <div class="bkd">
       <div class="bkr"><span>Account no.</span><strong>2165213019363</strong><button type="button" data-copy="2165213019363">Copy</button></div>
       <div class="bkr"><span>Account name</span><strong>MD. AL AMIN</strong><button type="button" data-copy="MD. AL AMIN">Copy</button></div>
       <div class="bkr"><span>Bank</span><strong>Prime Bank PLC.</strong><i></i></div>
-      <div class="bkr"><span>Branch</span><strong>Bashundhara Branch</strong><i></i></div>
+      <div class="bkr"><span>Branch</span><strong>Bashundhara Branch, Dhaka North</strong><i></i></div>
       <div class="bkr"><span>Routing no.</span><strong>170260554</strong><button type="button" data-copy="170260554">Copy</button></div>
     </div>
   </div>
@@ -336,7 +336,7 @@ const upd = () => {
   const p = plans.find(x => x.id === $("plan").value);
   $("total").textContent = tk(p.price * +$("months").value);
   const mth = $("method").value, isB = mth === "Bank transfer";
-  $("payname").textContent = isB ? "Prime Bank, MD. AL AMIN, Bashundhara Branch" : mth; $("payno").textContent = PAY[mth];
+  $("payname").textContent = isB ? "Prime Bank, MD. AL AMIN, Bashundhara Branch, Dhaka North" : mth; $("payno").textContent = PAY[mth];
   $("senderL").textContent = isB ? "যে Account থেকে টাকা পাঠিয়েছেন" : "যে নাম্বার থেকে টাকা পাঠিয়েছেন";
   $("sender").placeholder = isB ? "Your bank account number" : "01XXXXXXXXX";
   $("trxL").textContent = isB ? "Transaction / Reference ID" : "Transaction ID (TrxID)";
