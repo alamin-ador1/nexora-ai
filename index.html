@@ -132,6 +132,17 @@ h2.sec{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;ma
 .pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .pay span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px}
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+#f{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;align-items:start}
+.fstep{display:grid;gap:14px;align-content:start;padding:24px}
+.fstep+.fstep{border-left:1px solid var(--line)}
+.fstep .fs{margin-top:0}
+.crow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.crow>a{margin-top:0}
+.fstep .paybox .bkr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.fstep .paybox .bkr span{grid-column:1/-1;font-size:13px}
+.crow .watx b{font-size:20px!important}.crow .wago{padding:7px 12px;font-size:13px}
+.contact .sub{margin:0 0 18px}
+@media(max-width:1100px){#f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fstep:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.crow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.crow>.paylink{grid-column:1/-1}}
+@media(max-width:760px){#f{grid-template-columns:minmax(0,1fr)}.fstep+.fstep{border-left:0;border-top:1px solid var(--line)}.fstep{padding:20px}.crow{grid-template-columns:minmax(0,1fr)}}
 form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px}
 label{font-weight:600;font-size:14px;display:grid;gap:6px}
 input,select{font:16px Poppins,sans-serif;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
@@ -513,11 +524,12 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
   </div>
 </div></section>
 
-<section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap order">
+<section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap">
   <div>
     <h2 class="sec">Order your plan</h2>
     <p class="sub">Three quick steps. Your order comes to us on WhatsApp.</p>
     <form id="f" novalidate>
+      <div class="fstep">
       <h3 class="fs"><i>1</i>Plan &amp; your details</h3>
       <label>Plan<select id="plan"></select></label>
       <input type="hidden" id="months" value="1">
@@ -525,12 +537,16 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
       <label id="emailBox">Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
       <p class="shnote" id="shNote" hidden>Shared Account এ আপনার Email লাগবে না। Payment এর পর আমরা WhatsApp এ Login Email ও OTP দিয়ে দেব।</p>
+      </div>
+      <div class="fstep">
       <h3 class="fs"><i>2</i>Payment</h3>
       <select id="method" hidden><option value="Bank transfer">Bank transfer</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select>
       <div class="chips" id="chips" role="group" aria-label="Payment method"></div>
       <p class="bnote bn" id="bnote" hidden>এই প্ল্যানে শুধু Bank transfer এ পেমেন্ট নেওয়া হয়।</p>
       <div class="paybox" id="paybox"></div>
       <div class="sum"><span>Total to pay</span><b id="total">Choose a plan</b></div>
+      </div>
+      <div class="fstep">
       <h3 class="fs"><i>3</i>Confirm your payment</h3>
       <label><span id="senderL">যে Account থেকে টাকা পাঠিয়েছেন</span><input id="sender" inputmode="numeric" autocomplete="off" placeholder="Your bank account number" maxlength="24"></label>
       <label><span id="trxL">Transaction / Reference ID</span><input id="trx" autocomplete="off" autocapitalize="characters" placeholder="e.g. 9BX7K2M4QP" maxlength="24"></label>
@@ -543,11 +559,16 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
         <a class="btn wa bn" id="walink" href="#" target="_blank" rel="noopener" style="font-size:17px">WhatsApp এ অর্ডার পাঠান</a>
         <p class="bn" style="font-size:13px;color:var(--soft)">WhatsApp না খুললে উপরের লেখাটি কপি করে 01995898170 নাম্বারে পাঠান।</p>
       </div>
+      </div>
     </form>
   </div>
-  <div class="contact" id="contact">
-    <h2 class="sec" style="font-size:28px">Contact</h2>
-    <p class="sub" style="margin:0 0 18px">Need help ordering? Message us, a real person replies.</p>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="contact">
+    <h2 class="sec">Contact</h2>
+    <p class="sub">Need help ordering? Message us, a real person replies.</p>
+    <div class="crow">
     <a class="wacard" href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener">
       <span class="waic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#fff" stroke="none"/></svg></span>
       <span class="watx"><small>Chat on WhatsApp</small><b>01995898170</b></span>
@@ -559,6 +580,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <span class="wago" style="color:#1877f2">Visit →</span>
     </a>
     <a class="paylink" href="#order"><span>Payment details →</span><span class="pls"><img src="img/primebank.png?v=1" alt="Prime Bank"><img src="img/bkash.png?v=2" alt="bKash"><img src="img/nagad.png?v=2" alt="Nagad"><img src="img/rocket.png?v=2" alt="Rocket"><img src="img/upay.png?v=2" alt="Upay"></span></a>
+    </div>
   </div>
 </div></section>
 
