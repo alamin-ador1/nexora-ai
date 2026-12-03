@@ -66,6 +66,9 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .btn.pri:hover{background:#1e40af}
 .btn.wa{background:var(--wa);color:#fff}
 .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.cta .btn.ghost{background:var(--card);border:2px solid var(--blue);color:var(--blue);font-weight:700;box-shadow:0 8px 20px -10px rgba(29,78,216,.45);transition:background .2s,color .2s,transform .2s}
+.cta .btn.ghost:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta .btn.ghost{color:#93c5fd;border-color:#3b82f6}}
 .hero{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--blue2) 22%,transparent),transparent 60%),radial-gradient(90% 80% at 100% 10%,color-mix(in srgb,#7c3aed 14%,transparent),transparent 60%);padding-bottom:24px}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
 h1{font-style:italic;font-weight:800;font-size:clamp(38px,5.6vw,64px);line-height:1.05;letter-spacing:-.025em;margin:0}
@@ -328,7 +331,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <p class="brands">ChatGPT <i>•</i> Claude <i>•</i> Grok</p>
       <h1>Premium <span>AI Subscriptions</span></h1>
       <p class="lead">Get your favorite AI tools at the best price.</p>
-      <div class="cta"><a class="btn pri big" href="#plans">View Plans</a><a class="btn ghost big" href="#order">Order Now</a></div>
+      <div class="cta"><a class="btn pri big" href="#plans">View Plans</a><a class="btn ghost big" href="#order">Order Now <span aria-hidden="true">→</span></a></div>
       <ul class="badges">
         <li><svg viewBox="0 0 24 24"><path d="M12 2 21 5.5v6c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11v-6z" fill="#ffd21f"/><path d="m8 12 3 3 5-6" stroke="#0b1a4a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Full Warranty</li>
         <li><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><path d="m3 7 9 6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Personal Email Activation</li>
