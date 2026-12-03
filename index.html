@@ -144,7 +144,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p class="sub">Fill this in and tap the button. Your order goes to us on WhatsApp, and we reply with payment details.</p>
     <form id="f" novalidate>
       <label>Plan<select id="plan"></select></label>
-      <label>Months<select id="months"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></label>
+      <input type="hidden" id="months" value="1">
+      <p style="margin:0;font-weight:600">Duration: 1 month <span class="bn" style="font-weight:500;color:var(--soft)">(সব প্যাক শুধু ১ মাসের জন্য)</span></p>
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
       <label>Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
       <label>Payment method<select id="method"><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select></label>
