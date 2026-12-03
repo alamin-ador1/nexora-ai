@@ -58,7 +58,7 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 .price b{display:block;font-size:clamp(32px,4vw,44px);font-weight:800;font-style:italic;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
 .big .price b{font-size:clamp(40px,5vw,58px)}
 .price small{font-weight:600;font-size:14px}
-.plan ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px;flex:1}
+.plan ul{margin:0;padding:0;list-style:none;font-size:14px;display:grid;gap:4px;flex:1;align-content:start}
 .plan li::before{content:"✓ ";font-weight:700}
 .plan .btn{background:#fff;color:#0b1a4a;width:100%;white-space:normal;text-align:center;line-height:1.25;padding:10px 16px}
 .plan .btn:hover{background:var(--yel)}
@@ -311,10 +311,10 @@ const ico = {
   grok:'<svg width="30" height="30" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 4l14 16M19 4l-6 7M5 20l5-6"/></svg>'
 };
 const plans = [
-  {id:"claude",name:"Claude",tag:"Pro",price:2720,big:true,pop:true,icon:"claude",g:"linear-gradient(140deg,#4c1d95,#7c3aed)",glow:"#7c3aed",f:["Activated on your personal email","More usage than free","Full warranty"]},
-  {id:"gptplus",name:"ChatGPT",tag:"Plus",price:2700,big:true,icon:"gpt",g:"linear-gradient(140deg,#065f46,#10a37f)",glow:"#10a37f",f:["Activated on your personal email","Advanced models & image tools","Full warranty"]},
-  {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",f:["Budget plan","Higher limits than free"]},
-  {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",f:["Activated on your personal email","Full warranty"]},
+  {id:"claude",name:"Claude",tag:"Pro",price:2720,big:true,pop:true,icon:"claude",g:"linear-gradient(140deg,#4c1d95,#7c3aed)",glow:"#7c3aed",f:["Claude Opus 5.5 & Sonnet 5.5, 1M token context","Cowork agent builds reports, sheets & slides","Claude Code & Deep Research","Chrome, Excel & PowerPoint integrations","Personal email · Full warranty"]},
+  {id:"gptplus",name:"ChatGPT",tag:"Plus",price:2700,big:true,icon:"gpt",g:"linear-gradient(140deg,#065f46,#10a37f)",glow:"#10a37f",f:["GPT-6.2 Sol with Thinking, Astra in Codex","Dots agent runs research & tasks for you","Codex, Deep Research & custom GPTs","ChatGPT Images 2.5 · no ads","Personal email · Full warranty"]},
+  {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",f:["Unlimited chat with GPT-6 Luna","More uploads, images & voice than free","Projects, memory & scheduled tasks","Budget pick · may show ads"]},
+  {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",f:["Grok + Grok Bot + Cursor + X Premium","More chat, voice, image & video","Blue checkmark on X","Personal email · Full warranty"]},
   {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",f:["Lowest price","We give you the login email & OTP","Shared with other users"]}
 ];
 const tk = n => "৳" + n.toLocaleString("en-US");
