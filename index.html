@@ -44,6 +44,8 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 .trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .trust strong{display:block;font-size:22px;font-weight:700;line-height:1.2}
 .trust small{color:var(--soft);font-size:13px}
+.heroart svg{display:block;width:100%;height:auto;max-height:340px}
+@media(prefers-reduced-motion:no-preference){.flt{animation:fl 5s ease-in-out infinite}.d2{animation-delay:-1.6s}.d3{animation-delay:-3.2s}@keyframes fl{50%{transform:translateY(-5px)}}}
 .plans{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:36px}
 .plan{grid-column:span 2;position:relative;border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -14px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.25);background:var(--g)}
 .plan.big{grid-column:span 3;padding:28px}
@@ -125,10 +127,53 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h1>Premium <span>AI Subscriptions</span></h1>
       <p class="lead">Get your favorite AI tools at the best price. <span class="bn">আপনার নিজের Personal Mail এ Active করে দেওয়া হবে।</span></p>
     </div>
-    <div class="trust">
-      <div><strong>Full</strong><small>Warranty on every account</small></div>
-      <div><strong>bKash</strong><small>Upay, Nagad &amp; Rocket accepted</small></div>
-      <div><strong>Fast</strong><small>Activation after payment</small></div>
+    <div class="heroart" aria-label="Order confirmed: payment received and subscription activated">
+      <svg viewBox="0 0 420 300" role="img" font-family="Poppins,sans-serif">
+        <defs>
+          <linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".25"/></linearGradient>
+          <linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0b1a4a"/></linearGradient>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0b1a4a" flood-opacity=".25"/></filter>
+        </defs>
+        <circle cx="215" cy="160" r="130" fill="url(#hb)"/>
+        <rect x="140" y="14" width="150" height="276" rx="26" fill="url(#ph)"/>
+        <rect x="148" y="28" width="134" height="250" rx="18" fill="#fff"/>
+        <rect x="196" y="20" width="38" height="5" rx="2.5" fill="#334155"/>
+        <text x="160" y="52" font-size="11" font-weight="800" fill="#0b1a4a">Nexora <tspan fill="#1d4ed8">AI</tspan></text>
+        <circle cx="215" cy="104" r="30" fill="#dcfce7"/><circle cx="215" cy="104" r="21" fill="#16a34a"/>
+        <path d="m205 104 7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="215" y="156" font-size="12" font-weight="700" fill="#0b1a4a" text-anchor="middle">Order confirmed</text>
+        <text x="215" y="172" font-size="9.5" fill="#4a5683" text-anchor="middle">Claude Pro · 1 month</text>
+        <rect x="160" y="186" width="110" height="34" rx="10" fill="#f1f5ff"/>
+        <text x="170" y="201" font-size="8.5" fill="#4a5683">Paid by bKash</text>
+        <text x="170" y="214" font-size="11" font-weight="800" fill="#0b1a4a">৳2,720</text>
+        <rect x="160" y="230" width="110" height="30" rx="15" fill="#1d4ed8"/>
+        <text x="215" y="249" font-size="10" font-weight="600" fill="#fff" text-anchor="middle">Activated ✓</text>
+        <g class="flt" filter="url(#sh)">
+          <rect x="8" y="54" width="150" height="54" rx="14" fill="#fff"/>
+          <circle cx="34" cy="81" r="15" fill="#e2136e"/><text x="34" y="86" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">৳</text>
+          <text x="56" y="77" font-size="11" font-weight="700" fill="#0b1a4a">bKash · Nagad</text>
+          <text x="56" y="93" font-size="9.5" fill="#4a5683">Upay · Rocket</text>
+        </g>
+        <g class="flt d2" filter="url(#sh)">
+          <rect x="268" y="128" width="146" height="54" rx="14" fill="#fff"/>
+          <path d="M294 140l12 4.5v8c0 7-5 12-12 15-7-3-12-8-12-15v-8z" fill="#ffd21f"/>
+          <path d="m289 154 4 4 7-7" stroke="#0b1a4a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="314" y="151" font-size="11" font-weight="700" fill="#0b1a4a">Full warranty</text>
+          <text x="314" y="167" font-size="9.5" fill="#4a5683">Every account</text>
+        </g>
+        <g class="flt d3" filter="url(#sh)">
+          <rect x="4" y="200" width="154" height="54" rx="14" fill="#fff"/>
+          <circle cx="30" cy="227" r="15" fill="#dbeafe"/><path d="M32 216l-9 13h7l-2 10 9-13h-7z" fill="#1d4ed8"/>
+          <text x="52" y="223" font-size="11" font-weight="700" fill="#0b1a4a">Fast activation</text>
+          <text x="52" y="239" font-size="9.5" fill="#4a5683">On your own email</text>
+        </g>
+        <g transform="translate(318 26)">
+          <path d="M8 22h52l-5 46H13z" fill="#ffd21f"/><path d="M8 22h52l-2 8H10z" fill="#f5b700"/>
+          <path d="M22 26v-8a12 12 0 0 1 24 0v8" stroke="#0b1a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text x="34" y="56" font-size="16" font-weight="800" fill="#0b1a4a" text-anchor="middle">AI</text>
+          <path d="M72 4l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#ffd21f"/>
+        </g>
+      </svg>
     </div>
   </div>
   <div class="plans" id="plans"></div>
