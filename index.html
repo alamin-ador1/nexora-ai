@@ -74,7 +74,7 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn.big{min-height:52px;padding:0 28px;font-size:16px}
 .badges{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.badges li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-weight:600;font-size:14px}
+.badges li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 9px;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(29,78,216,.08)}
 .badges svg{width:24px;height:24px;flex:none}
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -117,6 +117,7 @@ h2.sec{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;ma
 .wic.pl img{max-width:100%;max-height:100%;object-fit:contain}
 .wi b{display:block;font-size:16px;line-height:1.3}
 .wi p{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.5}
+#total.none{font-size:16px;color:var(--soft);font-style:normal}
 .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
 .step .n{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
 .step h3{margin:0 0 4px;font-size:17px}
@@ -229,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(max-width:420px){.pm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}.faqwrap{grid-template-columns:minmax(0,1fr)}.refund{position:static}.hero .top{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan.big{grid-column:span 1}.plan.big{grid-column:span 2}.steps{grid-template-columns:minmax(0,1fr)}.order{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.nav nav{display:none}}
-@media(max-width:600px){.heroart{display:none}.why{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1}.badges{gap:8px}.badges li{font-size:13px;padding:6px 12px 6px 6px}.wacard,.fbcard{grid-template-columns:auto minmax(0,1fr)}.wago{grid-column:1/-1;text-align:center}.plans{grid-template-columns:minmax(0,1fr)}.plan.big{grid-column:span 1}.warranty{grid-template-columns:minmax(0,1fr);text-align:left}.steps{grid-template-columns:minmax(0,1fr)}.trust strong{font-size:18px}}
+@media(max-width:600px){.heroart{display:none}.why{grid-template-columns:minmax(0,1fr)}.cta .btn{flex:1}.badges{gap:8px}.badges li{font-size:13px;padding:6px 12px 6px 6px}.wacard,.fbcard{grid-template-columns:auto minmax(0,1fr)}.wago{grid-column:1/-1;text-align:center}.plans{grid-template-columns:minmax(0,1fr)}.plan.big{grid-column:span 1}.warranty{grid-template-columns:minmax(0,1fr);text-align:left}.steps{grid-template-columns:minmax(0,1fr);gap:10px}.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:14px 16px}.step .n{grid-row:span 2;margin:0}.trust strong{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){
 .plan{transition:transform .25s,box-shadow .25s}.plan:hover{transform:translateY(-6px)}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
@@ -337,13 +338,73 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
   </div>
   <h2 class="sec" style="margin-top:44px">Popular plans</h2>
   <p class="sub bn">সব প্ল্যান 1 মাসের জন্য · Full Warranty সহ</p>
-  <div class="plans" id="plans" style="margin-top:0"></div>
+  <div class="plans" id="plans" style="margin-top:0"><!--plans-->
+  <article class="plan big" style="--g:linear-gradient(140deg,#4c1d95,#7c3aed);--glow:#7c3aed">
+    <div class="crown">♛ Most Popular</div>
+    <div class="hd"><div class="ic claude"><svg width="32" height="32" viewBox="0 0 24 24" role="img" aria-label="Claude"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></div><div><h3>Claude</h3><span class="tag">Pro</span></div></div>
+    <div class="price"><b>৳2,720</b><small>/ month · 1 month validity</small></div>
+    <p class="best"><span>Best for</span>Coding • Long documents • Research</p>
+    <ul><li>Claude Opus 5.5 &amp; Sonnet 5.5, 1M token context</li><li>Cowork agent builds reports, sheets &amp; slides</li><li>Claude Code &amp; Deep Research</li></ul>
+    
+    <a class="btn" href="#order" data-plan="claude" aria-label="Order Claude Pro">Order now</a>
+  </article>
+  <article class="plan big" style="--g:linear-gradient(140deg,#065f46,#10a37f);--glow:#10a37f">
+    
+    <div class="hd"><div class="ic gpt"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="ChatGPT"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></div><div><h3>ChatGPT</h3><span class="tag">Plus</span></div></div>
+    <div class="price"><b>৳2,700</b><small>/ month · 1 month validity</small></div>
+    <p class="best"><span>Best for</span>Students • Writing • Research • Images</p>
+    <ul><li>GPT-6.2 Sol with Thinking</li><li>Dots agent, Codex &amp; Deep Research</li><li>ChatGPT Images 2.5 · no ads</li></ul>
+    
+    <a class="btn" href="#order" data-plan="gptplus" aria-label="Order ChatGPT Plus">Order now</a>
+  </article>
+  <article class="plan" style="--g:linear-gradient(140deg,#1e3a8a,#2563eb);--glow:#2563eb">
+    
+    <div class="hd"><div class="ic gpt"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="ChatGPT"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></div><div><h3>ChatGPT</h3><span class="tag">Go</span></div></div>
+    <div class="price"><b>৳720</b><small>/ month · 1 month validity</small></div>
+    <p class="best"><span>Best for</span>Daily chat • Study</p>
+    <ul><li>Unlimited chat with GPT-6 Luna</li><li>More uploads, images &amp; voice than free</li><li>Projects &amp; memory · may show ads</li></ul>
+    
+    <a class="btn" href="#order" data-plan="gptgo" aria-label="Order ChatGPT Go">Order now</a>
+  </article>
+  <article class="plan" style="--g:linear-gradient(140deg,#0b1020,#334155);--glow:#334155">
+    
+    <div class="hd"><div class="ic grok"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="Grok"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></div><div><h3>Grok AI</h3><span class="tag">Plus</span></div></div>
+    <div class="price"><b>৳1,110</b><small>/ month · 1 month validity</small></div>
+    <p class="best"><span>Best for</span>X creators • Image &amp; video</p>
+    <ul><li>Grok + Grok Bot + Cursor + X Premium</li><li>More chat, voice, image &amp; video</li><li>Blue checkmark on X</li></ul>
+    
+    <a class="btn" href="#order" data-plan="grok" aria-label="Order Grok AI Plus">Order now</a>
+  </article>
+  <article class="plan" style="--g:linear-gradient(140deg,#3b0764,#6d28d9);--glow:#6d28d9">
+    <div class="crown budget">Budget Choice</div>
+    <div class="hd"><div class="ic gpt"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="ChatGPT"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></div><div><h3>ChatGPT</h3><span class="tag">Shared Account</span></div></div>
+    <div class="price"><b>৳300</b><small>/ month · 1 month validity</small></div>
+    <p class="best"><span>Best for</span>Trying AI • Light use</p>
+    <ul><li>Lowest price</li><li>We give you the login email &amp; OTP</li><li>No email needed from you</li></ul>
+    <p class="warn">⚠ Shared account: chats may be visible to other users.</p>
+    <a class="btn" href="#order" data-plan="gptshared" aria-label="Order ChatGPT Shared Account">Order now</a>
+  </article><!--/plans--></div>
 </div></section>
 
 <section class="band" id="guide"><div class="wrap">
   <h2 class="sec bn">কোন প্ল্যান আপনার জন্য?</h2>
   <p class="sub bn">কী কাজে AI ব্যবহার করবেন সেটা দেখে প্ল্যান বেছে নিন।</p>
-  <div class="guide" id="guideList"></div>
+  <div class="guide" id="guideList"><!--guide-->
+  <div class="gi"><span class="gic claude" style="--g:linear-gradient(140deg,#4c1d95,#7c3aed)"><svg width="32" height="32" viewBox="0 0 24 24" role="img" aria-label="Claude"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></span>
+    <span class="gtx"><b>কোডিং, বড় ডকুমেন্ট ও রিপোর্ট</b><small>Best for developers &amp; office work · Claude Pro</small></span>
+    <a class="btn pri" href="#order" data-plan="claude">৳2,720</a></div>
+  <div class="gi"><span class="gic gpt" style="--g:linear-gradient(140deg,#065f46,#10a37f)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="ChatGPT"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></span>
+    <span class="gtx"><b>ছবি বানানো, রিসার্চ ও সব ধরনের কাজ</b><small>All-rounder with images &amp; agents · ChatGPT Plus</small></span>
+    <a class="btn pri" href="#order" data-plan="gptplus">৳2,700</a></div>
+  <div class="gi"><span class="gic gpt" style="--g:linear-gradient(140deg,#1e3a8a,#2563eb)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="ChatGPT"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></span>
+    <span class="gtx"><b>প্রতিদিনের চ্যাট ও পড়াশোনা, কম দামে</b><small>Students &amp; daily use · ChatGPT Go</small></span>
+    <a class="btn pri" href="#order" data-plan="gptgo">৳720</a></div>
+  <div class="gi"><span class="gic grok" style="--g:linear-gradient(140deg,#0b1020,#334155)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="Grok"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></svg></span>
+    <span class="gtx"><b>X (Twitter) ইউজার, ছবি ও ভিডিও</b><small>Creators on X · Grok AI Plus</small></span>
+    <a class="btn pri" href="#order" data-plan="grok">৳1,110</a></div>
+  <div class="gi"><span class="gic gpt" style="--g:linear-gradient(140deg,#3b0764,#6d28d9)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="ChatGPT"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></span>
+    <span class="gtx"><b>সবচেয়ে কম দামে, অল্প ব্যবহার</b><small>Try AI for less · ChatGPT Shared Account</small></span>
+    <a class="btn pri" href="#order" data-plan="gptshared">৳300</a></div><!--/guide--></div>
 </div></section>
 
 <section class="band" id="why"><div class="wrap">
@@ -361,7 +422,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
 
 <section class="band" id="how"><div class="wrap">
   <h2 class="sec">How to buy: 3 steps</h2>
-  <p class="sub bn">কিভাবে কিনবেন, সাধারণত একই দিনে Active</p>
+  <p class="sub bn">কিভাবে কিনবেন · Payment confirm হলে সাধারণত কয়েক ঘণ্টার মধ্যে Active</p>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Choose plan</h3><p>Pick a plan above and tap Order now.</p></div>
     <div class="step"><div class="n">2</div><h3>Make payment</h3><p>Pay by Bank transfer (recommended), bKash, Nagad, Rocket or Upay. The details are in the order form.</p></div>
@@ -377,7 +438,8 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
       <details><summary>Warranty কি?</summary><p>If the plan stops working during the paid period, we fix it or replace it at no extra cost.</p></details>
       <details><summary>Shared Account মানে কি?</summary><p>You use one account together with a few other users. You only pay; we send you the login email and OTP on WhatsApp. It is the lowest price option, and your chats may be visible to the other users.</p></details>
-      <details><summary>কতক্ষণে Active হয়?</summary><p>Usually within a few hours of payment confirmation.</p></details>
+      <details><summary>কতক্ষণে Active হয়?</summary><p>Usually activated within a few hours after payment confirmation.</p></details>
+      <details><summary>Payment করার পর কী করতে হবে?</summary><p class="bn">Order form এ Transaction ID দিয়ে "অর্ডার কনফার্ম করুন" চাপুন। WhatsApp এ order চলে আসবে, আমরা payment verify করে activation শুরু করব।</p></details>
     </div>
     <details class="terms bn" id="terms"><summary>শর্তাবলী ও রিফান্ড নীতি</summary>
       <h4>1. অর্ডার ও অ্যাক্টিভেশন</h4>
@@ -433,7 +495,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <select id="method" hidden><option value="Bank transfer">Bank transfer</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select>
       <div class="chips" id="chips" role="group" aria-label="Payment method"></div>
       <div class="paybox" id="paybox"></div>
-      <div class="sum"><span>Total to pay</span><b id="total">৳2,720</b></div>
+      <div class="sum"><span>Total to pay</span><b id="total">Choose a plan</b></div>
       <h3 class="fs"><i>3</i>Confirm your payment</h3>
       <label><span id="senderL">যে Account থেকে টাকা পাঠিয়েছেন</span><input id="sender" inputmode="numeric" autocomplete="off" placeholder="Your bank account number" maxlength="24"></label>
       <label><span id="trxL">Transaction / Reference ID</span><input id="trx" autocomplete="off" autocapitalize="characters" placeholder="e.g. 9BX7K2M4QP" maxlength="24"></label>
@@ -524,12 +586,13 @@ $("guideList").innerHTML = GUIDE.map(([use,id,sub]) => { const p = plans.find(x 
   <div class="gi"><span class="gic ${p.icon}" style="--g:${p.g}">${ico[p.icon]}</span>
     <span class="gtx"><b>${use}</b><small>${sub} · ${p.name} ${p.tag}</small></span>
     <a class="btn pri" href="#order" data-plan="${p.id}">${tk(p.price)}</a></div>`; }).join("");
-$("plan").innerHTML = plans.map(p => `<option value="${p.id}">${p.name} ${p.tag} (${tk(p.price)}/month)</option>`).join("");
+$("plan").innerHTML = '<option value="" disabled selected>Choose a plan</option>' + plans.map(p => `<option value="${p.id}">${p.name} ${p.tag} (${tk(p.price)}/month)</option>`).join("");
 const upd = () => {
   const p = plans.find(x => x.id === $("plan").value);
-  const sh = p.id === "gptshared"; $("emailBox").hidden = sh; $("shNote").hidden = !sh;
-  $("total").textContent = tk(p.price * +$("months").value);
-  const mth = $("method").value, isB = mth === "Bank transfer", amt = tk(p.price * +$("months").value);
+  const sh = !!p && p.id === "gptshared"; $("emailBox").hidden = sh; $("shNote").hidden = !sh;
+  $("total").textContent = p ? tk(p.price * +$("months").value) : "Choose a plan";
+  $("total").classList.toggle("none", !p);
+  const mth = $("method").value, isB = mth === "Bank transfer", amt = p ? tk(p.price * +$("months").value) : "the plan price";
   document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === mth));
   const cp = v => `<button type="button" data-copy="${v}">Copy</button>`;
   $("paybox").innerHTML = isB ? `
@@ -564,7 +627,7 @@ $("f").addEventListener("submit", e => {
   const isB = $("method").value === "Bank transfer";
   const sender = isB ? $("sender").value.replace(/[\s-]/g,"") : $("sender").value.replace(/[\s-]/g,"").replace(/^\+?88/,""), trx = $("trx").value.trim().toUpperCase();
   const sh = $("plan").value === "gptshared";
-  const err = !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
+  const err = !$("plan").value ? "Please choose a plan first." : !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
     : isB && !/^\d{6,20}$/.test(sender) ? "যে Account থেকে টাকা পাঠিয়েছেন সেই Account নাম্বার লিখুন (শুধু সংখ্যা)।"
     : $("method").value === "Rocket" && !/^01[3-9]\d{8,9}$/.test(sender) ? "Rocket নাম্বার 11 বা 12 সংখ্যার হতে হবে (01 দিয়ে শুরু)।"
     : !isB && $("method").value !== "Rocket" && !/^01[3-9]\d{8}$/.test(sender) ? "নাম্বার 11 সংখ্যার হতে হবে (01XXXXXXXXX)।"
