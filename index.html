@@ -130,8 +130,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="sub">Four simple steps, usually done the same day.</p>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Plan বাছুন</h3><p>Pick the subscription you need from the plans above.</p></div>
-    <div class="step"><div class="n">2</div><h3>Order দিন</h3><p>Fill the order form with your email; it opens WhatsApp with your order.</p></div>
-    <div class="step"><div class="n">3</div><h3>Payment করুন</h3><p>Send Money to our number below and share the transaction ID on WhatsApp.</p></div>
+    <div class="step"><div class="n">2</div><h3>Payment করুন</h3><p>Send Money to our bKash, Upay, Nagad or Rocket number below.</p></div>
+    <div class="step"><div class="n">3</div><h3>Order দিন</h3><p>Fill the form with your email, the number you paid from and the Transaction ID, then send it on WhatsApp.</p></div>
     <div class="step"><div class="n">4</div><h3>Active হয়ে যাবে</h3><p>We activate the plan on your personal mail and confirm with you.</p></div>
   </div>
   <div class="pay"><span>bKash: <b>01795570892</b></span><span>Upay: <b>01795570892</b></span><span>Nagad: <b>01995898170</b></span><span>Rocket: <b>01995898170</b></span></div>
@@ -151,6 +151,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <label>Payment method<select id="method"><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select></label>
       <div class="sum"><span>Total</span><b id="total">৳2,720</b></div>
       <p style="margin:0;font-size:14px;color:var(--soft)">Send Money to <b id="payno">01795570892</b> (<span id="payname">bKash</span>)</p>
+      <label>যে নাম্বার থেকে টাকা পাঠিয়েছেন<input id="sender" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" maxlength="14"></label>
+      <label>Transaction ID (TrxID)<input id="trx" autocomplete="off" autocapitalize="characters" placeholder="e.g. 9BX7K2M4QP" maxlength="24"></label>
       <p class="err" id="err" hidden></p>
       <button class="btn pri" type="submit">Prepare WhatsApp order</button>
       <div class="ready" id="ready" hidden>
@@ -222,15 +224,18 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-plan]");
   if (b) { $("plan").value = b.dataset.plan; upd(); }
 });
-["plan","months","method","name","email"].forEach(id => $(id).addEventListener("input", upd));
+["plan","months","method","name","email","sender","trx"].forEach(id => $(id).addEventListener("input", upd));
 $("f").addEventListener("submit", e => {
   e.preventDefault();
   const name = $("name").value.trim(), email = $("email").value.trim();
-  const err = !name ? "Please write your name." : !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address." : "";
+  const sender = $("sender").value.replace(/[\s-]/g,"").replace(/^\+?88/,""), trx = $("trx").value.trim().toUpperCase();
+  const err = !name ? "Please write your name." : !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
+    : !/^01[3-9]\d{8}$/.test(sender) ? "যে নাম্বার থেকে টাকা পাঠিয়েছেন সেটি সঠিকভাবে লিখুন (01XXXXXXXXX)।"
+    : !/^[A-Z0-9]{6,20}$/.test(trx) ? "সঠিক Transaction ID লিখুন (শুধু অক্ষর ও সংখ্যা)।" : "";
   $("err").textContent = err; $("err").hidden = !err;
   if (err) return;
   const p = plans.find(x => x.id === $("plan").value), m = +$("months").value;
-  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${$("method").value} (${PAY[$("method").value]})`;
+  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${$("method").value} (${PAY[$("method").value]})\nSent from: ${sender}\nTrxID: ${trx}`;
   $("msg").innerText = text;
   $("walink").href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   $("ready").hidden = false;
