@@ -102,6 +102,10 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 .best{margin:0;font-size:14px;font-weight:600;line-height:1.4}
 .best span{display:inline-block;margin-right:8px;background:rgba(255,255,255,.2);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
 .warn{margin:0;background:rgba(255,210,31,.18);border:1px solid rgba(255,210,31,.6);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:600}
+.bonly{margin:0;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:7px 10px;font-size:13px;font-weight:700}
+.bonly img{width:24px;height:24px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.chips button:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(1)}
+.bnote{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--blue)}
 .crown.budget{background:#fff;color:#5b21b6}
 .crown{position:absolute;top:-16px;right:24px;background:var(--yel);color:#0b1a4a;font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px;box-shadow:0 4px 14px -4px rgba(0,0,0,.35)}
 .warranty{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(100deg,#0b2a8a,#1d4ed8);color:#fff;border-radius:28px;padding:22px 28px;margin-top:28px}
@@ -380,7 +384,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     <div class="price"><b>৳13,500</b><small>1 month validity</small></div>
     <p class="best"><span>Best for</span>Heavy daily use • Developers • Teams</p>
     <ul><li>Everything in Claude Pro</li><li>Up to 5x more usage than Pro</li><li>Priority access when Claude is busy</li><li>Early access to new Claude features</li></ul>
-    
+    <p class="bonly"><img src="img/primebank.png?v=1" alt="">Bank payment only</p>
     <a class="btn" href="#order" data-plan="claudemax" aria-label="Order Claude Max">Order now</a>
   </article>
   <article class="plan big" style="--g:linear-gradient(140deg,#1e1b4b,#4338ca);--glow:#4338ca">
@@ -389,7 +393,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     <div class="price"><b>৳27,000</b><small>12 months validity</small></div>
     <p class="best"><span>Best for</span>Long-term Claude users who want to save</p>
     <ul><li>All Claude Pro features for 12 months</li><li>Pay once, no monthly renewal</li><li>Save ৳5,640 vs paying monthly</li><li>Full warranty for the whole year</li></ul>
-    
+    <p class="bonly"><img src="img/primebank.png?v=1" alt="">Bank payment only</p>
     <a class="btn" href="#order" data-plan="claudeyear" aria-label="Order Claude Pro · 1 Year">Order now</a>
   </article>
   <article class="plan" style="--g:linear-gradient(140deg,#1e3a8a,#2563eb);--glow:#2563eb">
@@ -483,7 +487,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     </div>
     <details class="terms bn" id="terms"><summary>শর্তাবলী ও রিফান্ড নীতি</summary>
       <h4>1. অর্ডার ও অ্যাক্টিভেশন</h4>
-      <ul><li>Claude Pro 1 Year প্যাক 12 মাসের জন্য, বাকি সব প্যাক 1 মাসের জন্য।</li>
+      <ul><li>Claude Pro 1 Year প্যাক 12 মাসের জন্য, বাকি সব প্যাক 1 মাসের জন্য।</li><li>Claude Max ও Claude Pro 1 Year এ শুধু Bank transfer এ পেমেন্ট নেওয়া হয়।</li>
       <li>Payment confirm হওয়ার পর সাধারণত কয়েক ঘণ্টার মধ্যে প্ল্যান Active করে দেওয়া হয়।</li>
       <li>ChatGPT Plus, Go, Claude Pro ও Grok Plus আপনার নিজের Personal Email এ Active করা হয়।</li>
       <li>ChatGPT Shared Account এ আপনার Email লাগে না। Payment এর পর আমরা WhatsApp এ Login Email ও OTP দিয়ে দিই।</li></ul>
@@ -524,6 +528,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <h3 class="fs"><i>2</i>Payment</h3>
       <select id="method" hidden><option value="Bank transfer">Bank transfer</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select>
       <div class="chips" id="chips" role="group" aria-label="Payment method"></div>
+      <p class="bnote bn" id="bnote" hidden>এই প্ল্যানে শুধু Bank transfer এ পেমেন্ট নেওয়া হয়।</p>
       <div class="paybox" id="paybox"></div>
       <div class="sum"><span>Total to pay</span><b id="total">Choose a plan</b></div>
       <h3 class="fs"><i>3</i>Confirm your payment</h3>
@@ -600,8 +605,8 @@ const ico = {
 const plans = [
   {id:"claude",name:"Claude",tag:"Pro",price:2720,big:true,pop:true,icon:"claude",g:"linear-gradient(140deg,#4c1d95,#7c3aed)",glow:"#7c3aed",best:"Coding • Long documents • Research",f:["Claude Opus 5.5 & Sonnet 5.5, 1M token context","Cowork agent builds reports, sheets & slides","Claude Code & Deep Research"]},
   {id:"gptplus",name:"ChatGPT",tag:"Plus",price:2700,big:true,icon:"gpt",g:"linear-gradient(140deg,#065f46,#10a37f)",glow:"#10a37f",best:"Students • Writing • Research • Images",f:["GPT-6.2 Sol with Thinking","Dots agent, Codex & Deep Research","ChatGPT Images 2.5 · no ads"]},
-  {id:"claudemax",name:"Claude",tag:"Max",price:13500,big:true,icon:"claude",badge:"For power users",g:"linear-gradient(140deg,#7c2d12,#c2410c)",glow:"#c2410c",best:"Heavy daily use • Developers • Teams",f:["Everything in Claude Pro","Up to 5x more usage than Pro","Priority access when Claude is busy","Early access to new Claude features"]},
-  {id:"claudeyear",name:"Claude",tag:"Pro · 1 Year",price:27000,big:true,icon:"claude",dur:"12 months",badge:"Save ৳5,640",g:"linear-gradient(140deg,#1e1b4b,#4338ca)",glow:"#4338ca",best:"Long-term Claude users who want to save",f:["All Claude Pro features for 12 months","Pay once, no monthly renewal","Save ৳5,640 vs paying monthly","Full warranty for the whole year"]},
+  {id:"claudemax",name:"Claude",tag:"Max",price:13500,big:true,bankOnly:true,icon:"claude",badge:"For power users",g:"linear-gradient(140deg,#7c2d12,#c2410c)",glow:"#c2410c",best:"Heavy daily use • Developers • Teams",f:["Everything in Claude Pro","Up to 5x more usage than Pro","Priority access when Claude is busy","Early access to new Claude features"]},
+  {id:"claudeyear",name:"Claude",tag:"Pro · 1 Year",price:27000,big:true,bankOnly:true,icon:"claude",dur:"12 months",badge:"Save ৳5,640",g:"linear-gradient(140deg,#1e1b4b,#4338ca)",glow:"#4338ca",best:"Long-term Claude users who want to save",f:["All Claude Pro features for 12 months","Pay once, no monthly renewal","Save ৳5,640 vs paying monthly","Full warranty for the whole year"]},
   {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",best:"Daily chat • Study",f:["Unlimited chat with GPT-6 Luna","More uploads, images & voice than free","Projects & memory · may show ads"]},
   {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",best:"X creators • Image & video",f:["Grok + Grok Bot + Cursor + X Premium","More chat, voice, image & video","Blue checkmark on X"]},
   {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,budget:true,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",best:"Trying AI • Light use",f:["Lowest price","We give you the login email & OTP","No email needed from you"],warn:"Shared account: chats may be visible to other users."}
@@ -615,7 +620,7 @@ $("plans").innerHTML = plans.map(p => `
     <div class="price"><b>${tk(p.price)}</b><small>${p.dur||"1 month"} validity</small></div>
     <p class="best"><span>Best for</span>${p.best}</p>
     <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul>
-    ${p.warn?`<p class="warn">⚠ ${p.warn}</p>`:""}
+    ${p.warn?`<p class="warn">⚠ ${p.warn}</p>`:""}${p.bankOnly?`<p class="bonly"><img src="img/primebank.png?v=1" alt="">Bank payment only</p>`:""}
     <a class="btn" href="#order" data-plan="${p.id}" aria-label="Order ${p.name} ${p.tag}">Order now</a>
   </article>`).join("");
 $("chips").innerHTML = [["Bank transfer","primebank.png?v=1","Bank"],["bKash","bkash.png?v=2","bKash"],["Nagad","nagad.png?v=2","Nagad"],["Rocket","rocket.png?v=2","Rocket"],["Upay","upay.png?v=2","Upay"]]
@@ -633,6 +638,10 @@ const upd = () => {
   $("total").textContent = p ? tk(p.price * +$("months").value) : "Choose a plan";
   $("total").classList.toggle("none", !p);
   $("dur").textContent = p ? (p.dur || "1 month") : "1 month or 12 months";
+  const bo = !!p && !!p.bankOnly;
+  if (bo) $("method").value = "Bank transfer";
+  document.querySelectorAll("#chips button").forEach(x => { x.disabled = bo && x.dataset.m !== "Bank transfer"; });
+  $("bnote").hidden = !bo;
   const mth = $("method").value, isB = mth === "Bank transfer", amt = p ? tk(p.price * +$("months").value) : "the plan price";
   document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === mth));
   const cp = v => `<button type="button" data-copy="${v}">Copy</button>`;
@@ -668,7 +677,8 @@ $("f").addEventListener("submit", e => {
   const isB = $("method").value === "Bank transfer";
   const sender = isB ? $("sender").value.replace(/[\s-]/g,"") : $("sender").value.replace(/[\s-]/g,"").replace(/^\+?88/,""), trx = $("trx").value.trim().toUpperCase();
   const sh = $("plan").value === "gptshared";
-  const err = !$("plan").value ? "Please choose a plan first." : !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
+  const selP = plans.find(x => x.id === $("plan").value);
+  const err = !selP ? "Please choose a plan first." : selP.bankOnly && !isB ? "এই প্ল্যানে শুধু Bank transfer এ পেমেন্ট নেওয়া হয়।" : !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
     : isB && !/^\d{6,20}$/.test(sender) ? "যে Account থেকে টাকা পাঠিয়েছেন সেই Account নাম্বার লিখুন (শুধু সংখ্যা)।"
     : $("method").value === "Rocket" && !/^01[3-9]\d{8,9}$/.test(sender) ? "Rocket নাম্বার 11 বা 12 সংখ্যার হতে হবে (01 দিয়ে শুরু)।"
     : !isB && $("method").value !== "Rocket" && !/^01[3-9]\d{8}$/.test(sender) ? "নাম্বার 11 সংখ্যার হতে হবে (01XXXXXXXXX)।"
