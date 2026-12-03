@@ -17,6 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#060b1f);--card:light-dark(#ffffff,#0f1733);--ink:light-dark(#0b1a4a,#eef2ff);--soft:light-dark(#4a5683,#a8b3d8);--line:light-dark(#dbe3f7,#22305e);--blue:#1d4ed8;--blue2:#3b82f6;--yel:#ffd21f;--wa:#16a34a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
 .bn{font-family:"Hind Siliguri",Poppins,sans-serif}
 a{color:inherit}
@@ -86,6 +87,20 @@ input:focus,select:focus{outline:2px solid var(--blue2);outline-offset:1px}
 .ready{background:color-mix(in srgb,var(--wa) 12%,var(--card));border:1px solid color-mix(in srgb,var(--wa) 40%,var(--line));border-radius:16px;padding:16px;display:grid;gap:10px}
 .ready p{margin:0;font-size:15px}
 .contact{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.fs{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:17px}
+.fs i{font-style:normal;width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.chips button{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px Poppins,sans-serif;cursor:pointer;min-height:44px}
+.chips img{height:26px;width:40px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.chips button[aria-pressed=true]{border-color:var(--blue2);background:color-mix(in srgb,var(--blue2) 14%,var(--bg));box-shadow:0 0 0 2px color-mix(in srgb,var(--blue2) 35%,transparent)}
+.chips em{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:10px;font-weight:700;background:var(--yel);color:#0b1a4a;border-radius:999px;padding:1px 6px}
+.paybox{background:#fff;color:#0b1a4a;border:1.5px solid color-mix(in srgb,var(--blue2) 40%,var(--line));border-radius:16px;padding:6px 14px}
+.pbh{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #e3e8f5}
+.pbh img{width:44px;height:36px;object-fit:contain}
+.pbh b{display:block;font-size:16px}.pbh small{color:#4a5683;font-size:13px}
+.paybox .bkr strong{font-size:15px}
+.wafab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:56px;height:56px;border-radius:50%;background:#16a34a;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+@media(max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.paybox .bkr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.paybox .bkr span{grid-column:1/-1;font-size:13px}}
 .wacard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;background:linear-gradient(120deg,#128c4a,#22c55e);color:#fff;border-radius:20px;padding:16px 18px;text-decoration:none;box-shadow:0 10px 24px -14px #16a34a}
 .wacard:hover{filter:brightness(1.05)}
 .waic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}
@@ -217,8 +232,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="sub">Four simple steps, usually done the same day.</p>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Plan বাছুন</h3><p>Pick the subscription you need from the plans above.</p></div>
-    <div class="step"><div class="n">2</div><h3>Payment করুন</h3><p>Bank transfer to our Prime Bank account (preferred), or Send Money by bKash, Upay, Nagad or Rocket.</p></div>
-    <div class="step"><div class="n">3</div><h3>Order দিন</h3><p>Fill the form with your email, the number you paid from and the Transaction ID, then send it on WhatsApp.</p></div>
+    <div class="step"><div class="n">2</div><h3>Payment করুন</h3><p>In the order form choose Bank transfer (recommended) or bKash, Upay, Nagad, Rocket, and send the total.</p></div>
+    <div class="step"><div class="n">3</div><h3>Order পাঠান</h3><p>Add the account or number you paid from and the Transaction ID, then send it on WhatsApp.</p></div>
     <div class="step"><div class="n">4</div><h3>Active হয়ে যাবে</h3><p>We activate the plan on your personal mail and confirm with you.</p></div>
   </div>
 </div></section>
@@ -226,16 +241,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap order">
   <div>
     <h2 class="sec">Order your plan</h2>
-    <p class="sub">Send Money first, then fill this in with the number you paid from and the Transaction ID. Your order goes to us on WhatsApp.</p>
+    <p class="sub">Three quick steps. Your order comes to us on WhatsApp.</p>
     <form id="f" novalidate>
+      <h3 class="fs"><i>1</i>Plan &amp; your details</h3>
       <label>Plan<select id="plan"></select></label>
       <input type="hidden" id="months" value="1">
       <p style="margin:0;font-weight:600">Duration: 1 month <span class="bn" style="font-weight:500;color:var(--soft)">(সব প্যাক শুধু 1 মাসের জন্য)</span></p>
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
       <label>Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
-      <label>Payment method<select id="method"><option value="Bank transfer">Bank transfer (Prime Bank) · Recommended</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select></label>
-      <div class="sum"><span>Total</span><b id="total">৳2,720</b></div>
-      <p style="margin:0;font-size:14px;color:var(--soft)">Pay to <b id="payno">2165213019363</b> (<span id="payname">Bank transfer</span>)</p>
+      <h3 class="fs"><i>2</i>Payment</h3>
+      <select id="method" hidden><option value="Bank transfer">Bank transfer</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select>
+      <div class="chips" id="chips" role="group" aria-label="Payment method"></div>
+      <div class="paybox" id="paybox"></div>
+      <div class="sum"><span>Total to pay</span><b id="total">৳2,720</b></div>
+      <h3 class="fs"><i>3</i>Confirm your payment</h3>
       <label><span id="senderL">যে Account থেকে টাকা পাঠিয়েছেন</span><input id="sender" inputmode="numeric" autocomplete="off" placeholder="Your bank account number" maxlength="24"></label>
       <label><span id="trxL">Transaction / Reference ID</span><input id="trx" autocomplete="off" autocapitalize="characters" placeholder="e.g. 9BX7K2M4QP" maxlength="24"></label>
       <p class="err" id="err" hidden></p>
@@ -294,6 +313,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <span>Nexora AI is an independent reseller, not affiliated with OpenAI, Anthropic or xAI.</span>
 </div></footer>
 
+<a class="wafab" href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#fff" stroke="none"/></svg></a>
+
 <script>
 {
 const WA = "8801995898170";
@@ -331,12 +352,24 @@ $("plans").innerHTML = plans.map(p => `
     <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul>
     <a class="btn" href="#order" data-plan="${p.id}" aria-label="Order ${p.name} ${p.tag}">Order now</a>
   </article>`).join("");
+$("chips").innerHTML = [["Bank transfer","primebank.png?v=1","Bank"],["bKash","bkash.png?v=2","bKash"],["Nagad","nagad.png?v=2","Nagad"],["Rocket","rocket.png?v=2","Rocket"],["Upay","upay.png?v=2","Upay"]]
+  .map(([v,img,l]) => `<button type="button" data-m="${v}"><img src="img/${img}" alt="">${l}${v==="Bank transfer"?'<em>Best</em>':""}</button>`).join("");
+$("chips").addEventListener("click", e => { const c = e.target.closest("[data-m]"); if (c) { $("method").value = c.dataset.m; upd(); } });
 $("plan").innerHTML = plans.map(p => `<option value="${p.id}">${p.name} ${p.tag} (${tk(p.price)}/month)</option>`).join("");
 const upd = () => {
   const p = plans.find(x => x.id === $("plan").value);
   $("total").textContent = tk(p.price * +$("months").value);
-  const mth = $("method").value, isB = mth === "Bank transfer";
-  $("payname").textContent = isB ? "Prime Bank, MD. AL AMIN, Bashundhara Branch, Dhaka North" : mth; $("payno").textContent = PAY[mth];
+  const mth = $("method").value, isB = mth === "Bank transfer", amt = tk(p.price * +$("months").value);
+  document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === mth));
+  const cp = v => `<button type="button" data-copy="${v}">Copy</button>`;
+  $("paybox").innerHTML = isB ? `
+    <div class="pbh"><img src="img/primebank.png?v=1" alt=""><div><b>Prime Bank PLC.</b><small>Bank transfer · send ${amt}</small></div></div>
+    <div class="bkr"><span>Account no.</span><strong>2165213019363</strong>${cp("2165213019363")}</div>
+    <div class="bkr"><span>Account name</span><strong>MD. AL AMIN</strong>${cp("MD. AL AMIN")}</div>
+    <div class="bkr"><span>Branch</span><strong>Bashundhara Branch, Dhaka North</strong><i></i></div>
+    <div class="bkr"><span>Routing no.</span><strong>170260554</strong>${cp("170260554")}</div>`
+  : `<div class="pbh"><img src="img/${mth.toLowerCase()}.png?v=2" alt=""><div><b>${mth}</b><small>Send Money ${amt} · personal number</small></div></div>
+    <div class="bkr"><span>${mth} number</span><strong>${PAY[mth]}</strong>${cp(PAY[mth])}</div>`;
   $("senderL").textContent = isB ? "যে Account থেকে টাকা পাঠিয়েছেন" : "যে নাম্বার থেকে টাকা পাঠিয়েছেন";
   $("sender").placeholder = isB ? "Your bank account number" : "01XXXXXXXXX";
   $("trxL").textContent = isB ? "Transaction / Reference ID" : "Transaction ID (TrxID)";
