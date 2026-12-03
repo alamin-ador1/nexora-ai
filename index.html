@@ -99,6 +99,7 @@ input:focus,select:focus{outline:2px solid var(--blue2);outline-offset:1px}
 .pbh img{width:44px;height:36px;object-fit:contain}
 .pbh b{display:block;font-size:16px}.pbh small{color:#4a5683;font-size:13px}
 .paybox .bkr strong{font-size:15px}
+.shnote{margin:0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--yel) 18%,var(--card));border:1px solid color-mix(in srgb,var(--yel) 45%,var(--line));font-size:15px;font-weight:600;font-family:"Hind Siliguri",Poppins,sans-serif}
 .pbn{margin:0;padding:8px 0;border-top:1px solid #e3e8f5;font-size:13px;color:#4a5683}
 .wafab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:56px;height:56px;border-radius:50%;background:#16a34a;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
 @media(max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.paybox .bkr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.paybox .bkr span{grid-column:1/-1;font-size:13px}}
@@ -249,7 +250,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <input type="hidden" id="months" value="1">
       <p style="margin:0;font-weight:600">Duration: 1 month <span class="bn" style="font-weight:500;color:var(--soft)">(সব প্যাক শুধু 1 মাসের জন্য)</span></p>
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
-      <label>Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
+      <label id="emailBox">Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
+      <p class="shnote" id="shNote" hidden>Shared Account এ আপনার Email লাগবে না। Payment এর পর আমরা WhatsApp এ Login Email ও OTP দিয়ে দেব।</p>
       <h3 class="fs"><i>2</i>Payment</h3>
       <select id="method" hidden><option value="Bank transfer">Bank transfer</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select>
       <div class="chips" id="chips" role="group" aria-label="Payment method"></div>
@@ -284,7 +286,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div>
       <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
       <details><summary>Warranty কি?</summary><p>If the plan stops working during the paid period, we fix it or replace it at no extra cost.</p></details>
-      <details><summary>Shared Account মানে কি?</summary><p>You use one account together with a few other users. It is the lowest price option; your chats may be visible to the other users.</p></details>
+      <details><summary>Shared Account মানে কি?</summary><p>You use one account together with a few other users. You only pay; we send you the login email and OTP on WhatsApp. It is the lowest price option, and your chats may be visible to the other users.</p></details>
       <details><summary>কতক্ষণে Active হয়?</summary><p>Usually within a few hours of payment confirmation.</p></details>
     </div>
   </div>
@@ -311,7 +313,7 @@ const plans = [
   {id:"gptplus",name:"ChatGPT",tag:"Plus",price:2700,big:true,icon:"gpt",g:"linear-gradient(140deg,#065f46,#10a37f)",glow:"#10a37f",f:["Activated on your personal email","Advanced models & image tools","Full warranty"]},
   {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",f:["Budget plan","Higher limits than free"]},
   {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",f:["Activated on your personal email","Full warranty"]},
-  {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",f:["Lowest price","Shared with other users"]}
+  {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",f:["Lowest price","We give you the login email & OTP","Shared with other users"]}
 ];
 const tk = n => "৳" + n.toLocaleString("en-US");
 const $ = id => document.getElementById(id);
@@ -329,6 +331,7 @@ $("chips").addEventListener("click", e => { const c = e.target.closest("[data-m]
 $("plan").innerHTML = plans.map(p => `<option value="${p.id}">${p.name} ${p.tag} (${tk(p.price)}/month)</option>`).join("");
 const upd = () => {
   const p = plans.find(x => x.id === $("plan").value);
+  const sh = p.id === "gptshared"; $("emailBox").hidden = sh; $("shNote").hidden = !sh;
   $("total").textContent = tk(p.price * +$("months").value);
   const mth = $("method").value, isB = mth === "Bank transfer", amt = tk(p.price * +$("months").value);
   document.querySelectorAll("#chips button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === mth));
@@ -347,11 +350,12 @@ const upd = () => {
   $("trxL").textContent = isB ? "Transaction / Reference ID" : "Transaction ID (TrxID)";
   $("ready").hidden = true;
 };
+["plan","method"].forEach(id => $(id).addEventListener("change", () => { $("err").hidden = true; }));
 document.addEventListener("click", e => {
   const c = e.target.closest("[data-copy]");
   if (c) { navigator.clipboard.writeText(c.dataset.copy).then(() => { c.textContent = "Copied"; setTimeout(() => c.textContent = "Copy", 1500); }).catch(() => { c.textContent = "Copy failed"; }); return; }
   const b = e.target.closest("[data-plan]");
-  if (b) { $("plan").value = b.dataset.plan; upd(); }
+  if (b) { $("plan").value = b.dataset.plan; $("err").hidden = true; upd(); }
 });
 ["plan","months","method","name","email","sender","trx"].forEach(id => $(id).addEventListener("input", upd));
 $("f").addEventListener("submit", e => {
@@ -359,14 +363,15 @@ $("f").addEventListener("submit", e => {
   const name = $("name").value.trim(), email = $("email").value.trim();
   const isB = $("method").value === "Bank transfer";
   const sender = isB ? $("sender").value.replace(/[\s-]/g,"") : $("sender").value.replace(/[\s-]/g,"").replace(/^\+?88/,""), trx = $("trx").value.trim().toUpperCase();
-  const err = !name ? "Please write your name." : !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
+  const sh = $("plan").value === "gptshared";
+  const err = !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
     : isB && !/^\d{6,20}$/.test(sender) ? "যে Account থেকে টাকা পাঠিয়েছেন সেই Account নাম্বার লিখুন (শুধু সংখ্যা)।"
     : !isB && !/^01[3-9]\d{8}$/.test(sender) ? "যে নাম্বার থেকে টাকা পাঠিয়েছেন সেটি সঠিকভাবে লিখুন (01XXXXXXXXX)।"
     : !/^[A-Z0-9\-\/]{4,30}$/.test(trx) ? "সঠিক Transaction ID লিখুন (শুধু অক্ষর ও সংখ্যা)।" : "";
   $("err").textContent = err; $("err").hidden = !err;
   if (err) return;
   const p = plans.find(x => x.id === $("plan").value), m = +$("months").value;
-  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${isB ? "Bank transfer, Prime Bank A/C 2165213019363" : $("method").value + " (" + PAY[$("method").value] + ")"}\nSent from: ${sender}\nTrxID: ${trx}`;
+  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\n${sh ? "Login: please send me the shared account email & OTP" : "Email: " + email}\nPayment: ${isB ? "Bank transfer, Prime Bank A/C 2165213019363" : $("method").value + " (" + PAY[$("method").value] + ")"}\nSent from: ${sender}\nTrxID: ${trx}`;
   $("msg").innerText = text;
   $("walink").href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   $("ready").hidden = false;
