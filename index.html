@@ -464,8 +464,8 @@ $("f").addEventListener("submit", e => {
   const sh = $("plan").value === "gptshared";
   const err = !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
     : isB && !/^\d{6,20}$/.test(sender) ? "যে Account থেকে টাকা পাঠিয়েছেন সেই Account নাম্বার লিখুন (শুধু সংখ্যা)।"
-    : $("method").value === "Rocket" && !/^01[3-9]\d{8,9}$/.test(sender) ? "Rocket নাম্বার ১১ বা ১২ সংখ্যার হতে হবে (01 দিয়ে শুরু)।"
-    : !isB && $("method").value !== "Rocket" && !/^01[3-9]\d{8}$/.test(sender) ? "নাম্বার ১১ সংখ্যার হতে হবে (01XXXXXXXXX)।"
+    : $("method").value === "Rocket" && !/^01[3-9]\d{8,9}$/.test(sender) ? "Rocket নাম্বার 11 বা 12 সংখ্যার হতে হবে (01 দিয়ে শুরু)।"
+    : !isB && $("method").value !== "Rocket" && !/^01[3-9]\d{8}$/.test(sender) ? "নাম্বার 11 সংখ্যার হতে হবে (01XXXXXXXXX)।"
     : !/^[A-Z0-9\-\/]{4,30}$/.test(trx) ? "সঠিক Transaction ID লিখুন (শুধু অক্ষর ও সংখ্যা)।" : "";
   $("err").textContent = err; $("err").hidden = !err;
   if (err) return;
