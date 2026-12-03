@@ -86,9 +86,21 @@ input:focus,select:focus{outline:2px solid var(--blue2);outline-offset:1px}
 .ready{background:color-mix(in srgb,var(--wa) 12%,var(--card));border:1px solid color-mix(in srgb,var(--wa) 40%,var(--line));border-radius:16px;padding:16px;display:grid;gap:10px}
 .ready p{margin:0;font-size:15px}
 .contact{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:12px 0 0}
-.contact dt{color:var(--soft)}.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.wacard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;background:linear-gradient(120deg,#128c4a,#22c55e);color:#fff;border-radius:20px;padding:16px 18px;text-decoration:none;box-shadow:0 10px 24px -14px #16a34a}
+.wacard:hover{filter:brightness(1.05)}
+.waic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.watx small{display:block;font-size:13px;opacity:.9}
+.watx b{font-size:22px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.wago{background:#fff;color:#128c4a;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.ops{display:flex;align-items:center;gap:14px;margin-top:12px;background:color-mix(in srgb,var(--yel) 18%,var(--card));border:1px solid color-mix(in srgb,var(--yel) 45%,var(--line));border-radius:18px;padding:14px 16px}
+.opsic{width:44px;height:44px;flex:none;border-radius:14px;background:var(--yel);color:#0b1a4a;display:grid;place-items:center}
+.ops p{margin:0;font-weight:600;font-size:15px;line-height:1.45}
+.paylink{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:12px 16px;text-decoration:none;font-weight:600}
+.paylink:hover{border-color:var(--blue2)}
+.pls{display:flex;gap:6px}
+.pls img{height:30px;width:44px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.faqh{font-size:18px;margin:26px 0 10px}
+details{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 details+details{margin-top:10px}
 summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0;color:var(--soft)}
@@ -110,7 +122,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(max-width:420px){.pm{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan,.plan.big{grid-column:span 1}.plan.big{grid-column:span 2}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.nav nav{display:none}}
-@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}.plan.big{grid-column:span 1}.warranty{grid-template-columns:minmax(0,1fr);text-align:left}.steps{grid-template-columns:minmax(0,1fr)}.trust strong{font-size:18px}}
+@media(max-width:600px){.wacard{grid-template-columns:auto minmax(0,1fr)}.wago{grid-column:1/-1;text-align:center}.plans{grid-template-columns:minmax(0,1fr)}.plan.big{grid-column:span 1}.warranty{grid-template-columns:minmax(0,1fr);text-align:left}.steps{grid-template-columns:minmax(0,1fr)}.trust strong{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.plan{transition:transform .2s}.plan:hover{transform:translateY(-4px)}}
 </style>
 </head>
@@ -227,16 +239,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
   <div class="contact" id="contact">
     <h2 class="sec" style="font-size:28px">Contact</h2>
-    <p class="sub" style="margin:0">Questions before buying? Message us on WhatsApp.</p>
-    <p class="bn" style="margin:10px 0 0;font-weight:600">Nexora AI পরিচালনা করেন United International University (UIU) এর একজন EEE শিক্ষার্থী।</p>
-    <dl>
-      <dt>WhatsApp</dt><dd><a href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener">01995898170</a></dd>
-      <dt>bKash</dt><dd>01795570892</dd>
-      <dt>Upay</dt><dd>01795570892</dd>
-      <dt>Nagad</dt><dd>01995898170</dd>
-      <dt>Rocket</dt><dd>01995898170</dd>
-    </dl>
-    <div id="faq" style="margin-top:24px">
+    <p class="sub" style="margin:0 0 18px">Questions before buying? We reply on WhatsApp.</p>
+    <a class="wacard" href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener">
+      <span class="waic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#fff" stroke="none"/></svg></span>
+      <span class="watx"><small>Chat on WhatsApp</small><b>01995898170</b></span>
+      <span class="wago">Message →</span>
+    </a>
+    <div class="ops">
+      <span class="opsic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v5"/></svg></span>
+      <p class="bn">Nexora AI পরিচালনা করেন United International University (UIU) এর একজন EEE শিক্ষার্থী।</p>
+    </div>
+    <a class="paylink" href="#payment"><span>Payment numbers →</span><span class="pls"><img src="img/bkash.png?v=2" alt="bKash"><img src="img/nagad.png?v=2" alt="Nagad"><img src="img/rocket.png?v=2" alt="Rocket"><img src="img/upay.png?v=2" alt="Upay"></span></a>
+    <h3 class="faqh" id="faq">Common questions</h3>
+    <div>
       <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
       <details><summary>Warranty কি?</summary><p>If the plan stops working during the paid period, we fix it or replace it at no extra cost.</p></details>
       <details><summary>Shared Account মানে কি?</summary><p>You use one account together with a few other users. It is the lowest price option; your chats may be visible to the other users.</p></details>
