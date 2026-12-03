@@ -113,7 +113,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="trust">
       <div><strong>Full</strong><small>Warranty on every account</small></div>
-      <div><strong>bKash</strong><small>Nagad &amp; Rocket accepted</small></div>
+      <div><strong>bKash</strong><small>Upay, Nagad &amp; Rocket accepted</small></div>
       <div><strong>Fast</strong><small>Activation after payment</small></div>
     </div>
   </div>
@@ -131,10 +131,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>Plan বাছুন</h3><p>Pick the subscription you need from the plans above.</p></div>
     <div class="step"><div class="n">2</div><h3>Order দিন</h3><p>Fill the order form with your email; it opens WhatsApp with your order.</p></div>
-    <div class="step"><div class="n">3</div><h3>Payment করুন</h3><p>Send the amount by bKash, Nagad or Rocket and share the transaction ID.</p></div>
+    <div class="step"><div class="n">3</div><h3>Payment করুন</h3><p>Send Money to our number below and share the transaction ID on WhatsApp.</p></div>
     <div class="step"><div class="n">4</div><h3>Active হয়ে যাবে</h3><p>We activate the plan on your personal mail and confirm with you.</p></div>
   </div>
-  <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Bank transfer</span></div>
+  <div class="pay"><span>bKash: <b>01795570892</b></span><span>Upay: <b>01795570892</b></span><span>Nagad: <b>01995898170</b></span><span>Rocket: <b>01995898170</b></span></div>
+  <p class="sub bn" style="margin:12px 0 0">সব নাম্বারে Send Money করুন। Payment এর পর Transaction ID WhatsApp এ পাঠান।</p>
 </div></section>
 
 <section class="band" id="order" style="background:color-mix(in srgb,var(--blue2) 7%,var(--bg))"><div class="wrap order">
@@ -146,8 +147,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <label>Months<select id="months"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></label>
       <label>Your name<input id="name" autocomplete="name" placeholder="e.g. Rahim Uddin"></label>
       <label>Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
-      <label>Payment method<select id="method"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank transfer</option></select></label>
+      <label>Payment method<select id="method"><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select></label>
       <div class="sum"><span>Total</span><b id="total">৳2,720</b></div>
+      <p style="margin:0;font-size:14px;color:var(--soft)">Send Money to <b id="payno">01795570892</b> (<span id="payname">bKash</span>)</p>
       <p class="err" id="err" hidden></p>
       <button class="btn pri" type="submit">Prepare WhatsApp order</button>
       <div class="ready" id="ready" hidden>
@@ -161,11 +163,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <h2 class="sec" style="font-size:28px">Contact</h2>
     <p class="sub" style="margin:0">Questions before buying? Reach us any day, 10am to 11pm.</p>
     <dl>
-      <dt>WhatsApp</dt><dd id="waText">+880 1700-000000</dd>
-      <dt>Email</dt><dd>support@nexora-ai.example</dd>
-      <dt>Facebook</dt><dd>facebook.com/nexoraai</dd>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/8801995898170" target="_blank" rel="noopener">01995898170</a></dd>
+      <dt>bKash</dt><dd>01795570892</dd>
+      <dt>Upay</dt><dd>01795570892</dd>
+      <dt>Nagad</dt><dd>01995898170</dd>
+      <dt>Rocket</dt><dd>01995898170</dd>
     </dl>
-    <p style="font-size:13px;color:var(--soft);margin:16px 0 0">Sample contact details. Replace them with your real number and pages.</p>
     <div id="faq" style="margin-top:24px">
       <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
       <details><summary>Warranty কি?</summary><p>If the plan stops working during the paid period, we fix it or replace it at no extra cost.</p></details>
@@ -182,7 +185,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 {
-const WA = "8801700000000"; // sample number, replace with your WhatsApp
+const WA = "8801995898170";
+const PAY = {bKash:"01795570892",Upay:"01795570892",Nagad:"01995898170",Rocket:"01995898170"};
 const ico = {
   gpt:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 9.5a4 4 0 0 1 8 0M8 14.5a4 4 0 0 0 8 0M12 3v18"/></svg>',
   claude:'<svg width="30" height="30" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>',
@@ -209,6 +213,7 @@ $("plan").innerHTML = plans.map(p => `<option value="${p.id}">${p.name} ${p.tag}
 const upd = () => {
   const p = plans.find(x => x.id === $("plan").value);
   $("total").textContent = tk(p.price * +$("months").value);
+  $("payname").textContent = $("method").value; $("payno").textContent = PAY[$("method").value];
   $("ready").hidden = true;
 };
 document.addEventListener("click", e => {
@@ -223,7 +228,7 @@ $("f").addEventListener("submit", e => {
   $("err").textContent = err; $("err").hidden = !err;
   if (err) return;
   const p = plans.find(x => x.id === $("plan").value), m = +$("months").value;
-  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${$("method").value}`;
+  const text = `Hello Nexora AI, I want to order:\nPlan: ${p.name} ${p.tag}\nDuration: ${m} month${m>1?"s":""}\nTotal: ${tk(p.price*m)}\nName: ${name}\nEmail: ${email}\nPayment: ${$("method").value} (${PAY[$("method").value]})`;
   $("msg").innerText = text;
   $("walink").href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   $("ready").hidden = false;
