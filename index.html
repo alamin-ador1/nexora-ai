@@ -276,7 +276,7 @@ const PM = [
 ];
 $("pm").innerHTML = PM.map(m => `
   <div class="pmc" style="--c:${m.c};--c2:${m.c2||m.c}">
-    <div class="pmh"><div class="pmlogo"><img src="img/${m.n.toLowerCase()}.png" alt="${m.n} logo"></div><div><b>${m.n}</b><small>Personal · Send Money</small></div></div>
+    <div class="pmh"><div class="pmlogo"><img src="img/${m.n.toLowerCase()}.png?v=2" alt="${m.n} logo"></div><div><b>${m.n}</b><small>Personal · Send Money</small></div></div>
     <div class="pmn"><span>${PAY[m.n]}</span><button type="button" data-copy="${PAY[m.n]}">Copy</button></div>
   </div>`).join("");
 $("plans").innerHTML = plans.map(p => `
