@@ -295,6 +295,39 @@ details p{margin:8px 0 0;color:var(--soft)}
 .sec.rv{transform:translateX(-24px)}.sec.rv.in{transform:none}
 .fbfab{animation:fabin .6s .6s cubic-bezier(.3,1.6,.5,1) backwards,wig 6s 3s ease-in-out infinite}
 .wafab{animation:fabin .6s .4s cubic-bezier(.3,1.6,.5,1) backwards}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.plan::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;transition:background-position .9s ease}
+.plan:hover::after{background-position:-50% 0}
+.plan:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 26px 50px -18px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.plan .ic,.plan .price b{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.plan:hover .ic{transform:rotate(-10deg) scale(1.12)}
+.plan:hover .price b{transform:scale(1.06)}
+.plan .btn::after{content:"→";display:inline-block;max-width:0;opacity:0;overflow:hidden;transition:max-width .25s,opacity .25s,margin .25s}
+.plan .btn:hover::after{max-width:20px;opacity:1;margin-left:6px}
+.btn.pri{position:relative;overflow:hidden}
+.btn.pri::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease}
+.btn.pri:hover::before{left:130%}
+.gic,.wic,.step .n{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.gi:hover .gic{transform:rotate(-10deg) scale(1.1)}
+.gi:hover,.wi:hover,.step:hover{box-shadow:0 16px 32px -18px rgba(29,78,216,.45);border-color:color-mix(in srgb,var(--blue2) 45%,var(--line))}
+.wi:hover .wic{transform:scale(1.12) rotate(6deg)}
+.heroart svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.heroart:hover svg{transform:scale(1.035) rotate(-1.2deg)}
+.logo svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover svg{transform:rotate(-10deg) scale(1.1)}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;border-radius:2px;background:var(--blue2);transform:scaleX(0);transition:transform .25s}
+.nav nav a:hover::after{transform:scaleX(1)}
+.badges li{transition:transform .2s,box-shadow .2s}
+.badges li:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(29,78,216,.45)}
+#faq details{transition:border-color .2s,transform .2s}
+#faq details:hover{border-color:var(--blue2);transform:translateX(4px)}
+.chips button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--blue2)}
+.fsoc a{transition:background .2s,transform .2s}.fsoc a:hover{transform:translateY(-3px) rotate(-6deg)}
+.foot .fcol a{transition:color .2s,transform .2s;display:inline-block}.foot .fcol a:hover{transform:translateX(4px)}
+}
+@media(prefers-reduced-motion:no-preference){
 @keyframes fabin{from{opacity:0;transform:translateX(90px) scale(.4)}}
 @keyframes wig{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-14deg)}96%{transform:rotate(12deg)}}
 #total.bump{animation:bump .45s ease-out}
