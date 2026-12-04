@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="ChatGPT Plus, Claude Pro, Grok Plus, ChatGPT Go in Bangladesh with full warranty.">
 <meta name="twitter:image" content="https://alamin-ador1.github.io/nexora-ai/img/og.jpg?v=2">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"Nexora AI","url":"https://alamin-ador1.github.io/nexora-ai/","image":"https://alamin-ador1.github.io/nexora-ai/img/og.jpg?v=2","logo":"https://alamin-ador1.github.io/nexora-ai/img/apple-touch-icon.png","description":"Premium AI subscriptions in Bangladesh with full warranty.","telephone":"+8801995898170","priceRange":"৳300 - ৳27,000","currenciesAccepted":"BDT","paymentAccepted":"bKash, Nagad, Rocket, Upay, Bank transfer","address":{"@type":"PostalAddress","addressCountry":"BD"},"sameAs":["https://www.facebook.com/share/1G6ZxxzreU/"],
+{"@context":"https://schema.org","@type":"Store","name":"Nexora AI","url":"https://alamin-ador1.github.io/nexora-ai/","image":"https://alamin-ador1.github.io/nexora-ai/img/og.jpg?v=2","logo":"https://alamin-ador1.github.io/nexora-ai/img/apple-touch-icon.png","description":"Premium AI subscriptions in Bangladesh with full warranty.","telephone":"+8801995898170","priceRange":"৳180 - ৳27,000","currenciesAccepted":"BDT","paymentAccepted":"bKash, Nagad, Rocket, Upay, Bank transfer","address":{"@type":"PostalAddress","addressCountry":"BD"},"sameAs":["https://www.facebook.com/share/1G6ZxxzreU/"],
 "hasOfferCatalog":{"@type":"OfferCatalog","name":"AI Subscriptions","itemListElement":[
 {"@type":"Offer","name":"Claude Pro","price":"2720","priceCurrency":"BDT"},
 {"@type":"Offer","name":"ChatGPT Plus","price":"2700","priceCurrency":"BDT"},
@@ -32,7 +32,8 @@
 {"@type":"Offer","name":"ChatGPT Go","price":"720","priceCurrency":"BDT"},
 {"@type":"Offer","name":"ChatGPT Shared Account","price":"300","priceCurrency":"BDT"},
 {"@type":"Offer","name":"Claude Max","price":"13500","priceCurrency":"BDT"},
-{"@type":"Offer","name":"Claude Pro 1 Year","price":"27000","priceCurrency":"BDT"}]}}
+{"@type":"Offer","name":"Claude Pro 1 Year","price":"27000","priceCurrency":"BDT"},
+{"@type":"Offer","name":"ChatGPT Shared Account (Business Plan) - Flash Sale","price":"180","priceCurrency":"BDT","priceValidUntil":"2026-12-23"}]}}
 </script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -102,7 +103,12 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 .cd small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .sale-cta{width:auto;background:#fff;color:#b91c1c;font-weight:800;font-size:16px;min-height:50px;padding:0 26px}
 .sale-cta:hover{background:var(--yel);color:#7f1d1d}
-.deals{display:grid;gap:10px}
+.deals{display:grid;gap:10px;justify-items:center}
+.deals>.deal{justify-self:stretch}
+.deal-img{display:block;width:min(100%,400px);border-radius:24px;overflow:hidden;box-shadow:0 20px 44px -16px rgba(0,0,0,.55);transform:rotate(2deg);transition:transform .3s}
+.deal-img:hover{transform:rotate(0) scale(1.02)}
+.deal-img img{display:block;width:100%;height:auto}
+@media(max-width:760px){.deal-img{width:min(86%,320px)}}
 .deal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;color:#0b1a4a;border-radius:18px;padding:12px 14px;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:transform .2s}
 .deal:hover{transform:translateY(-2px)}
 .dic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--g)}
@@ -128,6 +134,8 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 }
 .plan{grid-column:span 2;position:relative;border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -14px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.25);background:var(--g)}
 .plan.big{grid-column:span 3;padding:28px}
+@media(min-width:1101px){.plans:has(.plan.offer){grid-template-columns:repeat(12,minmax(0,1fr))}.plans:has(.plan.offer) .plan{grid-column:span 3}.plans:has(.plan.offer) .plan.big{grid-column:span 6}}
+.plan.offer{box-shadow:0 0 0 3px #f97316,0 14px 34px -12px #dc2626}
 .plan .hd{display:flex;align-items:center;gap:12px}
 .ic{width:48px;height:48px;flex:none;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center}
 .plan h3{margin:0;font-size:22px;font-weight:700;line-height:1.15;font-style:italic}
@@ -370,7 +378,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     <h2 class="sale-h" id="saleHead"></h2>
     <p class="sale-note" id="saleNote"></p>
     <div class="cd" id="cd" aria-label="Offer ends in"><div><b id="cdD">0</b><small>Days</small></div><div><b id="cdH">00</b><small>Hours</small></div><div><b id="cdM">00</b><small>Min</small></div><div><b id="cdS">00</b><small>Sec</small></div></div>
-    <a class="btn sale-cta" href="#plans">Grab the deal →</a>
+    <a class="btn sale-cta" id="saleCta" href="#plans">Grab the deal →</a>
   </div>
   <div class="deals" id="deals"></div>
 </div></section>
@@ -474,6 +482,15 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     <ul><li>All Claude Pro features for 12 months</li><li>Pay once, no monthly renewal</li><li>Save ৳5,640 vs paying monthly</li><li>Full warranty for the whole year</li></ul>
     <p class="bonly"><img src="img/primebank.png?v=1" alt="">Bank payment only</p>
     <a class="btn" href="#order" data-plan="claudeyear" aria-label="Order Claude Pro · 1 Year">Order now</a>
+  </article>
+  <article class="plan offer" style="--g:linear-gradient(140deg,#7f1d1d,#dc2626);--glow:#dc2626">
+    <div class="crown">⚡ Flash Sale</div>
+    <div class="hd"><div class="ic gpt"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" fill-rule="evenodd" role="img" aria-label="ChatGPT"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></div><div><h3>ChatGPT</h3><span class="tag">Shared · Business Plan</span></div></div>
+    <div class="price"><b>৳180</b><small>Valid until 23 December</small></div>
+    <p class="best"><span>Best for</span>Business plan features at the lowest price</p>
+    <ul><li>ChatGPT Business plan</li><li>We give you the login email &amp; OTP</li><li>Full warranty for the entire period</li></ul>
+    <p class="warn">⚠ Shared with other users:<br>• Your chats may be visible to them<br>• No objection accepted for usage limit issues</p>
+    <a class="btn" href="#order" data-plan="gptbiz" aria-label="Order ChatGPT Shared · Business Plan">Order now</a>
   </article>
   <article class="plan" style="--g:linear-gradient(140deg,#1e3a8a,#2563eb);--glow:#2563eb">
     
@@ -682,31 +699,37 @@ const plans = [
   {id:"gptplus",name:"ChatGPT",tag:"Plus",price:2700,big:true,icon:"gpt",g:"linear-gradient(140deg,#065f46,#10a37f)",glow:"#10a37f",best:"Students • Writing • Research • Images",f:["GPT-6.2 Sol with Thinking","Dots agent, Codex & Deep Research","ChatGPT Images 2.5 · no ads"]},
   {id:"claudemax",name:"Claude",tag:"Max",price:13500,big:true,bankOnly:true,icon:"claude",badge:"For power users",g:"linear-gradient(140deg,#7c2d12,#c2410c)",glow:"#c2410c",best:"Heavy daily use • Developers • Teams",f:["Everything in Claude Pro","Up to 5x more usage than Pro","Priority access when Claude is busy","Early access to new Claude features"]},
   {id:"claudeyear",name:"Claude",tag:"Pro · 1 Year",price:27000,big:true,bankOnly:true,icon:"claude",dur:"12 months",badge:"Save ৳5,640",g:"linear-gradient(140deg,#1e1b4b,#4338ca)",glow:"#4338ca",best:"Long-term Claude users who want to save",f:["All Claude Pro features for 12 months","Pay once, no monthly renewal","Save ৳5,640 vs paying monthly","Full warranty for the whole year"]},
+  {id:"gptbiz",name:"ChatGPT",tag:"Shared · Business Plan",price:180,offer:true,shared:true,until:"2026-12-23T23:59:00+06:00",dur:"until 23 December",vtext:"Valid until 23 December",badge:"⚡ Flash Sale",icon:"gpt",g:"linear-gradient(140deg,#7f1d1d,#dc2626)",glow:"#dc2626",best:"Business plan features at the lowest price",f:["ChatGPT Business plan","We give you the login email & OTP","Full warranty for the entire period"],warn:"Shared with other users:<br>• Your chats may be visible to them<br>• No objection accepted for usage limit issues"},
   {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",best:"Daily chat • Study",f:["Unlimited chat with GPT-6 Luna","More uploads, images & voice than free","Projects & memory · may show ads"]},
   {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",best:"X creators • Image & video",f:["Grok + Grok Bot + Cursor + X Premium","More chat, voice, image & video","Blue checkmark on X"]},
-  {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,budget:true,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",best:"Trying AI • Light use",f:["Lowest price","We give you the login email & OTP","No email needed from you"],warn:"Shared with other users:<br>• Your chats may be visible to them<br>• No objection accepted for usage limit issues"}
+  {id:"gptshared",name:"ChatGPT",tag:"Shared Account",price:300,budget:true,shared:true,icon:"gpt",g:"linear-gradient(140deg,#3b0764,#6d28d9)",glow:"#6d28d9",best:"Trying AI • Light use",f:["Lowest price","We give you the login email & OTP","No email needed from you"],warn:"Shared with other users:<br>• Your chats may be visible to them<br>• No objection accepted for usage limit issues"}
 ];
+for (let i = plans.length - 1; i >= 0; i--) if (plans[i].until && new Date(plans[i].until).getTime() < Date.now()) plans.splice(i, 1);
 const tk = n => "৳" + n.toLocaleString("en-US");
 const $ = id => document.getElementById(id);
 // ===== FLASH SALE / DISCOUNT =====
 // on: true to show the sale. ends: when it stops (Bangladesh time, +06:00).
 // prices: sale price for each plan id (leave a plan out to keep its normal price).
+// featured: a plan id to promote in the banner (with its own headline and poster image).
 const SALE = {
-  on: false,
+  on: true,
   tag: "FLASH SALE",
-  note: "Limited-time discount on selected AI plans. Same full warranty.",
-  ends: "2026-12-10T23:59:00+06:00",
-  prices: { claude: 2499, gptplus: 2499, gptgo: 650 }
+  headline: 'ChatGPT Business <span>৳180</span>',
+  note: "Shared account on the ChatGPT Business plan. Valid until 23 December, with full warranty for the entire period.",
+  ends: "2026-12-23T23:59:00+06:00",
+  featured: "gptbiz",
+  image: "img/offer-gpt-business.jpg?v=1",
+  prices: {}
 };
 const saleEnd = new Date(SALE.ends).getTime();
-const saleOn = SALE.on && saleEnd > Date.now() && Object.keys(SALE.prices).length > 0;
+const saleOn = SALE.on && saleEnd > Date.now() && (Object.keys(SALE.prices).length > 0 || plans.some(p => p.id === SALE.featured));
 if (saleOn) plans.forEach(p => { const sp = SALE.prices[p.id]; if (sp && sp < p.price) { p.old = p.price; p.price = sp; } });
 const off = p => Math.round((1 - p.price / p.old) * 100);
 $("plans").innerHTML = plans.map(p => `
-  <article class="plan${p.big?" big":""}${p.old?" onsale":""}" style="--g:${p.g};--glow:${p.glow}">
+  <article class="plan${p.big?" big":""}${p.old?" onsale":""}${p.offer?" offer":""}" style="--g:${p.g};--glow:${p.glow}">
     ${p.pop?'<div class="crown">♛ Most Popular</div>':""}${p.budget?'<div class="crown budget">Budget Choice</div>':""}${p.badge?`<div class="crown">${p.badge}</div>`:""}
     <div class="hd"><div class="ic ${p.icon}">${ico[p.icon]}</div><div><h3>${p.name}</h3><span class="tag">${p.tag}</span></div></div>
-    <div class="price">${p.old?`<span class="was"><s>${tk(p.old)}</s><em>-${off(p)}%</em></span>`:""}<b>${tk(p.price)}</b><small>${p.dur||"1 month"} validity</small></div>
+    <div class="price">${p.old?`<span class="was"><s>${tk(p.old)}</s><em>-${off(p)}%</em></span>`:""}<b>${tk(p.price)}</b><small>${p.vtext||(p.dur||"1 month")+" validity"}</small></div>
     <p class="best"><span>Best for</span>${p.best}</p>
     <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul>
     ${p.warn?`<p class="warn">⚠ ${p.warn}</p>`:""}${p.bankOnly?`<p class="bonly"><img src="img/primebank.png?v=1" alt="">Bank payment only</p>`:""}
@@ -723,7 +746,7 @@ $("guideList").innerHTML = GUIDE.map(([use,id,sub]) => { const p = plans.find(x 
 $("plan").innerHTML = '<option value="" disabled selected>Choose a plan</option>' + plans.map(p => `<option value="${p.id}">${p.name} ${p.tag} (${tk(p.price)} · ${p.dur||"1 month"})</option>`).join("");
 const upd = () => {
   const p = plans.find(x => x.id === $("plan").value);
-  const sh = !!p && p.id === "gptshared"; $("emailBox").hidden = sh; $("shNote").hidden = !sh;
+  const sh = !!p && !!p.shared; $("emailBox").hidden = sh; $("shNote").hidden = !sh;
   $("total").textContent = p ? tk(p.price * +$("months").value) : "Choose a plan";
   $("total").classList.toggle("none", !p);
   $("dur").textContent = p ? (p.dur || "1 month") : "1 month or 12 months";
@@ -765,7 +788,7 @@ $("f").addEventListener("submit", e => {
   const name = $("name").value.trim(), email = $("email").value.trim();
   const isB = $("method").value === "Bank transfer";
   const sender = isB ? $("sender").value.replace(/[\s-]/g,"") : $("sender").value.replace(/[\s-]/g,"").replace(/^\+?88/,""), trx = $("trx").value.trim().toUpperCase();
-  const sh = $("plan").value === "gptshared";
+  const sh = !!(plans.find(x => x.id === $("plan").value) || {}).shared;
   const selP = plans.find(x => x.id === $("plan").value);
   const err = !selP ? "Please choose a plan first." : selP.bankOnly && !isB ? "এই প্ল্যানে শুধু Bank transfer এ পেমেন্ট নেওয়া হয়।" : !name ? "Please write your name." : !sh && !/^\S+@\S+\.\S+$/.test(email) ? "Please write a valid email address."
     : isB && !/^\d{6,20}$/.test(sender) ? "যে Account থেকে টাকা পাঠিয়েছেন সেই Account নাম্বার লিখুন (শুধু সংখ্যা)।"
@@ -791,11 +814,12 @@ $("f").addEventListener("submit", e => {
 });
 upd();
 if (saleOn) {
-  const sp = plans.filter(p => p.old), max = Math.max(...sp.map(off));
+  const sp = plans.filter(p => p.old), max = sp.length ? Math.max(...sp.map(off)) : 0, fp = plans.find(p => p.id === SALE.featured);
   $("saleTag").textContent = SALE.tag;
-  $("saleHead").innerHTML = `Up to <span>${max}% OFF</span>`;
+  $("saleHead").innerHTML = SALE.headline || `Up to <span>${max}% OFF</span>`;
+  if (fp) { const c = $("saleCta"); c.href = "#order"; c.dataset.plan = fp.id; c.textContent = `Order now · ${tk(fp.price)} →`; }
   $("saleNote").textContent = SALE.note;
-  $("deals").innerHTML = sp.map(p => `<a class="deal" href="#order" data-plan="${p.id}"><span class="dic ${p.icon}" style="--g:${p.g}">${ico[p.icon]}</span><span class="dtx"><b>${p.name} ${p.tag}</b><small><s>${tk(p.old)}</s> <strong>${tk(p.price)}</strong></small></span><em>-${off(p)}%</em></a>`).join("");
+  $("deals").innerHTML = (SALE.image ? `<a class="deal-img" href="#order"${fp ? ` data-plan="${fp.id}"` : ""}><img src="${SALE.image}" alt="${fp ? fp.name + " " + fp.tag + " " + tk(fp.price) : "Offer"}"></a>` : "") + sp.map(p => `<a class="deal" href="#order" data-plan="${p.id}"><span class="dic ${p.icon}" style="--g:${p.g}">${ico[p.icon]}</span><span class="dtx"><b>${p.name} ${p.tag}</b><small><s>${tk(p.old)}</s> <strong>${tk(p.price)}</strong></small></span><em>-${off(p)}%</em></a>`).join("");
   $("sale").hidden = false;
   const pad = n => String(n).padStart(2, "0");
   const tick = () => { let t = Math.max(0, saleEnd - Date.now()); if (!t) { location.reload(); return; }
