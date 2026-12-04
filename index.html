@@ -90,35 +90,6 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 @media(prefers-reduced-motion:no-preference){.flt{animation:fl 5s ease-in-out infinite}.d2{animation-delay:-1.6s}.d3{animation-delay:-3.2s}@keyframes fl{50%{transform:translateY(-5px)}}}
 .plans{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:36px}
 .pnav{display:none}
-.sale{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,#7f1d1d 0%,#dc2626 45%,#f97316 100%);padding:clamp(28px,4vw,48px) max(5vw,16px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.sale::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 14px,transparent 14px 28px);pointer-events:none}
-.sale .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
-.sale-pill{display:inline-flex;align-items:center;gap:6px;background:var(--yel);color:#7f1d1d;font-weight:800;font-size:14px;letter-spacing:.08em;border-radius:999px;padding:6px 14px}
-.sale-h{margin:12px 0 6px;font-family:Poppins,sans-serif;font-style:italic;font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1.02;letter-spacing:-.02em}
-.sale-h span{color:var(--yel);margin-left:.18em}
-.sale-note{margin:0;font-size:16px;opacity:.95}
-.cd{display:flex;gap:10px;margin:18px 0}
-.cd div{min-width:64px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 6px;text-align:center}
-.cd b{display:block;font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.cd small{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.sale-cta{width:auto;background:#fff;color:#b91c1c;font-weight:800;font-size:16px;min-height:50px;padding:0 26px}
-.sale-cta:hover{background:var(--yel);color:#7f1d1d}
-.deals{display:grid;gap:10px;justify-items:center}
-.deals>.deal{justify-self:stretch}
-.deal-img{display:block;width:min(100%,400px);border-radius:24px;overflow:hidden;box-shadow:0 20px 44px -16px rgba(0,0,0,.55);transform:rotate(2deg);transition:transform .3s}
-.deal-img:hover{transform:rotate(0) scale(1.02)}
-.deal-img img{display:block;width:100%;height:auto}
-@media(max-width:760px){.deal-img{width:min(86%,320px)}}
-.deal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:#fff;color:#0b1a4a;border-radius:18px;padding:12px 14px;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:transform .2s}
-.deal:hover{transform:translateY(-2px)}
-.dic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--g)}
-.dic.claude{background:#fff;border:1px solid #f1d5c4}.dic svg{width:24px;height:24px}
-.dtx b{display:block;font-size:15px}.dtx small{font-size:14px;color:#64748b}.dtx s{opacity:.8}.dtx strong{color:#b91c1c;font-size:17px;font-weight:800}
-.deal em{font-style:normal;font-weight:800;font-size:15px;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:6px 10px}
-.was{display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#64748b}
-.was em{font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#dc2626;border-radius:999px;padding:2px 8px}
-.plan.onsale .price{box-shadow:0 0 0 3px #f97316}
-@media(max-width:760px){.sale .wrap{grid-template-columns:minmax(0,1fr)}.cd div{min-width:0;flex:1}.sale-cta{width:100%}}
 @media(max-width:760px){
 .plans#plans,.guide#guideList{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(5vw,16px));padding:22px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .plans#plans::-webkit-scrollbar,.guide#guideList::-webkit-scrollbar{display:none}
@@ -322,7 +293,6 @@ details p{margin:8px 0 0;color:var(--soft)}
 .sec.rv{transform:translateX(-24px)}.sec.rv.in{transform:none}
 .fbfab{animation:fabin .6s .6s cubic-bezier(.3,1.6,.5,1) backwards,wig 6s 3s ease-in-out infinite}
 .wafab{animation:fabin .6s .4s cubic-bezier(.3,1.6,.5,1) backwards}
-.sale-pill{animation:bob 2.2s ease-in-out infinite}.sale-h span{display:inline-block;animation:ringp 1.6s ease-in-out infinite}.deal{animation:up .6s ease-out backwards}.deal:nth-child(2){animation-delay:.1s}.deal:nth-child(3){animation-delay:.2s}.deal:nth-child(4){animation-delay:.3s}
 @keyframes fabin{from{opacity:0;transform:translateX(90px) scale(.4)}}
 @keyframes wig{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-14deg)}96%{transform:rotate(12deg)}}
 #total.bump{animation:bump .45s ease-out}
@@ -371,17 +341,6 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
   <nav><a href="#plans">Plans</a><a href="#guide">কোন প্ল্যান?</a><a href="#why">Why us</a><a href="#how">How to buy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <a class="btn pri" href="#order">Order now</a>
 </div></header>
-
-<section class="sale" id="sale" hidden aria-label="Flash sale"><div class="wrap">
-  <div class="sale-l">
-    <span class="sale-pill">⚡ <span id="saleTag">FLASH SALE</span></span>
-    <h2 class="sale-h" id="saleHead"></h2>
-    <p class="sale-note" id="saleNote"></p>
-    <div class="cd" id="cd" aria-label="Offer ends in"><div><b id="cdD">0</b><small>Days</small></div><div><b id="cdH">00</b><small>Hours</small></div><div><b id="cdM">00</b><small>Min</small></div><div><b id="cdS">00</b><small>Sec</small></div></div>
-    <a class="btn sale-cta" id="saleCta" href="#plans">Grab the deal →</a>
-  </div>
-  <div class="deals" id="deals"></div>
-</div></section>
 
 <section class="band hero" id="top"><div class="wrap">
   <div class="top">
@@ -707,29 +666,11 @@ const plans = [
 for (let i = plans.length - 1; i >= 0; i--) if (plans[i].until && new Date(plans[i].until).getTime() < Date.now()) plans.splice(i, 1);
 const tk = n => "৳" + n.toLocaleString("en-US");
 const $ = id => document.getElementById(id);
-// ===== FLASH SALE / DISCOUNT =====
-// on: true to show the sale. ends: when it stops (Bangladesh time, +06:00).
-// prices: sale price for each plan id (leave a plan out to keep its normal price).
-// featured: a plan id to promote in the banner (with its own headline and poster image).
-const SALE = {
-  on: true,
-  tag: "FLASH SALE",
-  headline: 'ChatGPT Business <span>৳180</span>',
-  note: "Shared account on the ChatGPT Business plan. Valid until 23 December, with full warranty for the entire period.",
-  ends: "2026-12-23T23:59:00+06:00",
-  featured: "gptbiz",
-  image: "img/offer-gpt-business.jpg?v=1",
-  prices: {}
-};
-const saleEnd = new Date(SALE.ends).getTime();
-const saleOn = SALE.on && saleEnd > Date.now() && (Object.keys(SALE.prices).length > 0 || plans.some(p => p.id === SALE.featured));
-if (saleOn) plans.forEach(p => { const sp = SALE.prices[p.id]; if (sp && sp < p.price) { p.old = p.price; p.price = sp; } });
-const off = p => Math.round((1 - p.price / p.old) * 100);
 $("plans").innerHTML = plans.map(p => `
-  <article class="plan${p.big?" big":""}${p.old?" onsale":""}${p.offer?" offer":""}" style="--g:${p.g};--glow:${p.glow}">
+  <article class="plan${p.big?" big":""}${p.offer?" offer":""}" style="--g:${p.g};--glow:${p.glow}">
     ${p.pop?'<div class="crown">♛ Most Popular</div>':""}${p.budget?'<div class="crown budget">Budget Choice</div>':""}${p.badge?`<div class="crown">${p.badge}</div>`:""}
     <div class="hd"><div class="ic ${p.icon}">${ico[p.icon]}</div><div><h3>${p.name}</h3><span class="tag">${p.tag}</span></div></div>
-    <div class="price">${p.old?`<span class="was"><s>${tk(p.old)}</s><em>-${off(p)}%</em></span>`:""}<b>${tk(p.price)}</b><small>${p.vtext||(p.dur||"1 month")+" validity"}</small></div>
+    <div class="price"><b>${tk(p.price)}</b><small>${p.vtext||(p.dur||"1 month")+" validity"}</small></div>
     <p class="best"><span>Best for</span>${p.best}</p>
     <ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul>
     ${p.warn?`<p class="warn">⚠ ${p.warn}</p>`:""}${p.bankOnly?`<p class="bonly"><img src="img/primebank.png?v=1" alt="">Bank payment only</p>`:""}
@@ -813,19 +754,6 @@ $("f").addEventListener("submit", e => {
   window.location.href = $("walink").href;
 });
 upd();
-if (saleOn) {
-  const sp = plans.filter(p => p.old), max = sp.length ? Math.max(...sp.map(off)) : 0, fp = plans.find(p => p.id === SALE.featured);
-  $("saleTag").textContent = SALE.tag;
-  $("saleHead").innerHTML = SALE.headline || `Up to <span>${max}% OFF</span>`;
-  if (fp) { const c = $("saleCta"); c.href = "#order"; c.dataset.plan = fp.id; c.textContent = `Order now · ${tk(fp.price)} →`; }
-  $("saleNote").textContent = SALE.note;
-  $("deals").innerHTML = (SALE.image ? `<a class="deal-img" href="#order"${fp ? ` data-plan="${fp.id}"` : ""}><img src="${SALE.image}" alt="${fp ? fp.name + " " + fp.tag + " " + tk(fp.price) : "Offer"}"></a>` : "") + sp.map(p => `<a class="deal" href="#order" data-plan="${p.id}"><span class="dic ${p.icon}" style="--g:${p.g}">${ico[p.icon]}</span><span class="dtx"><b>${p.name} ${p.tag}</b><small><s>${tk(p.old)}</s> <strong>${tk(p.price)}</strong></small></span><em>-${off(p)}%</em></a>`).join("");
-  $("sale").hidden = false;
-  const pad = n => String(n).padStart(2, "0");
-  const tick = () => { let t = Math.max(0, saleEnd - Date.now()); if (!t) { location.reload(); return; }
-    t = Math.floor(t / 1000); $("cdD").textContent = Math.floor(t / 86400); $("cdH").textContent = pad(Math.floor(t % 86400 / 3600)); $("cdM").textContent = pad(Math.floor(t % 3600 / 60)); $("cdS").textContent = pad(t % 60); };
-  tick(); setInterval(tick, 1000);
-}
 const carousel = (trackId, navId, sel) => {
   const track = $(trackId), nav = $(navId), dots = nav.querySelector(".pdots"), arr = nav.querySelectorAll(".parr"), cards = () => [...track.querySelectorAll(sel)];
   dots.innerHTML = cards().map((c, i) => `<button type="button" aria-label="Item ${i + 1}"></button>`).join("");
