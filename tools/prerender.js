@@ -7,10 +7,10 @@ const file = path.join(__dirname, "..", "index.html");
   const b = await chromium.launch(), p = await b.newPage();
   await p.route(/^https?:/, r => r.abort());
   await p.goto("file://" + file);
-  const out = await p.evaluate(() => ({ plans: document.getElementById("plans").innerHTML, guide: document.getElementById("guideList").innerHTML }));
+  const out = await p.evaluate(() => ({ plans: document.getElementById("plans").innerHTML, plans2: document.getElementById("plans2").innerHTML, guide: document.getElementById("guideList").innerHTML }));
   await b.close();
   let s = fs.readFileSync(file, "utf8");
-  for (const k of ["plans", "guide"]) {
+  for (const k of ["plans", "plans2", "guide"]) {
     const re = new RegExp(`<!--${k}-->[\\s\\S]*?<!--/${k}-->`);
     if (!re.test(s)) throw new Error("marker missing: " + k);
     s = s.replace(re, () => `<!--${k}-->${out[k].replace(/<!--\/?\w+-->/g, "")}<!--/${k}-->`);
