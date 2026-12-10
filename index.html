@@ -311,6 +311,14 @@ summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0;color:var(--soft)}
 .foot{background:#0a1433;color:#b7c2e6;font-size:14px;padding:clamp(40px,5vw,60px) max(5vw,16px) 28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .foot a{color:#dfe6ff;text-decoration:none}.foot a:hover{color:var(--yel)}
+.dlg{width:min(720px,calc(100vw - 32px));max-height:min(86vh,760px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.dlg::backdrop{background:rgba(6,11,31,.55);backdrop-filter:blur(4px)}
+.dlg[open]{display:flex;flex-direction:column}
+.dlgh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dlgh h3{margin:0;font-size:20px;font-family:Poppins,sans-serif}.dlgh h3 span{color:var(--soft);font-weight:500;font-size:15px}
+.dlgx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.dlgb{overflow:auto;padding:6px 20px 20px}
+.dlg[open]{animation:pop .3s ease-out}
 .ffaq{margin-bottom:36px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12);scroll-margin-top:80px}
 .ffaq h4{margin:0 0 6px;color:#fff;font-size:18px;font-family:Poppins,sans-serif}.ffaq h4 span{color:#7d89b3;font-weight:500;font-size:15px}
 .ffaq>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
@@ -460,7 +468,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
 <body>
 <header><div class="nav">
   <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs><path d="M6 34V8l20 22V6h8v28h-6L14 16v18z" fill="url(#lg)"/><path d="M33 1l1.5 3.5L38 6l-3.5 1.5L33 11l-1.5-3.5L28 6l3.5-1.5z" fill="#ffd21f"/></svg><span>Nexora <b>AI</b></span></a>
-  <nav><a href="#plans">Plans</a><a href="#creator">Video &amp; Voice</a><a href="#why">Why us</a><a href="#order">How to buy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#plans">Plans</a><a href="#creator">Video &amp; Voice</a><a href="#why">Why us</a><a href="#order">How to buy</a><a href="#faq" data-faq>FAQ</a><a href="#contact">Contact</a></nav>
   <a class="btn pri" href="#order">Order now</a>
 </div></header>
 
@@ -675,8 +683,23 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
 </div></section>
 
 <footer class="foot"><div class="wrap">
-  <div class="ffaq" id="faq">
-    <h4>FAQ <span class="bn">· সাধারণ প্রশ্ন</span></h4>
+  <div class="fgrid">
+    <div class="fbrand">
+      <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs><path d="M6 34V8l20 22V6h8v28h-6L14 16v18z" fill="url(#lgf)"/><path d="M33 1l1.5 3.5L38 6l-3.5 1.5L33 11l-1.5-3.5L28 6l3.5-1.5z" fill="#ffd21f"/></svg><span>Nexora <b>AI</b></span></a>
+      <p>Premium AI subscriptions in Bangladesh. Activated on your own email, with full warranty.</p>
+      <div class="fsoc"><a href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/1G6ZxxzreU/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2h-3c-3.2 0-3.9 2.4-3.9 3.9v2.4H8v3.7h2.1V22H14V12.2h2.8l.4-3.7z"/></svg></a></div>
+    </div>
+    <div class="fcol"><h4>Quick links</h4><a href="#plans">Plans</a><a href="#order">How to buy</a><a href="#faq" data-faq>FAQ</a><a href="#order">Order now</a><a href="#terms" data-terms>Terms &amp; Refund</a></div>
+    <div class="fcol" id="contact"><h4>Contact</h4><a href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener">WhatsApp: 01995898170</a><a href="https://www.facebook.com/share/1G6ZxxzreU/" target="_blank" rel="noopener">Facebook: Nexora AI</a><span>Operated by a UIU EEE student</span></div>
+    <div class="fcol"><h4>We accept</h4><div class="fpay"><img src="img/primebank.png?v=1" alt="Prime Bank"><img src="img/bkash.png?v=2" alt="bKash"><img src="img/nagad.png?v=2" alt="Nagad"><img src="img/rocket.png?v=2" alt="Rocket"><img src="img/upay.png?v=2" alt="Upay"></div></div>
+  </div>
+  <div class="fbot"><span>© 2026 Nexora AI. All rights reserved.</span><span>Independent reseller, not affiliated with OpenAI, Anthropic or xAI.</span></div>
+  <p class="seo">Nexora AI: AI subscription in Bangladesh. Buy ChatGPT Plus, Claude Pro, Claude Max, ChatGPT Go, Grok Plus, Fliki AI and ElevenLabs with bKash, Nagad, Rocket, Upay or bank transfer. বাংলাদেশে ChatGPT, Claude ও Grok সাবস্ক্রিপশন কিনুন সেরা দামে।</p>
+</div></footer>
+
+<dialog class="dlg" id="faqDlg" aria-labelledby="faqT">
+  <div class="dlgh"><h3 id="faqT">FAQ <span class="bn">· সাধারণ প্রশ্ন</span></h3><button type="button" class="dlgx" data-close aria-label="Close">✕</button></div>
+  <div class="dlgb" id="faq">
     <div>
       <details open><summary>কোন Email এ Active হবে?</summary><p class="bn">আপনার নিজের Personal Gmail/Email এ Active করে দেওয়া হবে, আলাদা account লাগবে না।</p></details>
       <details><summary>Warranty কি?</summary><p>If the plan stops working during the paid period, we fix it or replace it at no extra cost.</p></details>
@@ -705,20 +728,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <li>যেকোনো সমস্যায় WhatsApp করুন: 01995898170</li></ul>
     </details>
   </div>
-  <div class="fgrid">
-    <div class="fbrand">
-      <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs><path d="M6 34V8l20 22V6h8v28h-6L14 16v18z" fill="url(#lgf)"/><path d="M33 1l1.5 3.5L38 6l-3.5 1.5L33 11l-1.5-3.5L28 6l3.5-1.5z" fill="#ffd21f"/></svg><span>Nexora <b>AI</b></span></a>
-      <p>Premium AI subscriptions in Bangladesh. Activated on your own email, with full warranty.</p>
-      <div class="fsoc"><a href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/1G6ZxxzreU/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2h-3c-3.2 0-3.9 2.4-3.9 3.9v2.4H8v3.7h2.1V22H14V12.2h2.8l.4-3.7z"/></svg></a></div>
-    </div>
-    <div class="fcol"><h4>Quick links</h4><a href="#plans">Plans</a><a href="#order">How to buy</a><a href="#faq">FAQ</a><a href="#order">Order now</a><a href="#terms" data-terms>Terms &amp; Refund</a></div>
-    <div class="fcol" id="contact"><h4>Contact</h4><a href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener">WhatsApp: 01995898170</a><a href="https://www.facebook.com/share/1G6ZxxzreU/" target="_blank" rel="noopener">Facebook: Nexora AI</a><span>Operated by a UIU EEE student</span></div>
-    <div class="fcol"><h4>We accept</h4><div class="fpay"><img src="img/primebank.png?v=1" alt="Prime Bank"><img src="img/bkash.png?v=2" alt="bKash"><img src="img/nagad.png?v=2" alt="Nagad"><img src="img/rocket.png?v=2" alt="Rocket"><img src="img/upay.png?v=2" alt="Upay"></div></div>
-  </div>
-  <div class="fbot"><span>© 2026 Nexora AI. All rights reserved.</span><span>Independent reseller, not affiliated with OpenAI, Anthropic or xAI.</span></div>
-  <p class="seo">Nexora AI: AI subscription in Bangladesh. Buy ChatGPT Plus, Claude Pro, Claude Max, ChatGPT Go, Grok Plus, Fliki AI and ElevenLabs with bKash, Nagad, Rocket, Upay or bank transfer. বাংলাদেশে ChatGPT, Claude ও Grok সাবস্ক্রিপশন কিনুন সেরা দামে।</p>
-</div></footer>
-
+</dialog>
 <a class="fbfab" href="https://www.facebook.com/share/1G6ZxxzreU/" target="_blank" rel="noopener" aria-label="Facebook page"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2h-3c-3.2 0-3.9 2.4-3.9 3.9v2.4H8v3.7h2.1V22H14V12.2h2.8l.4-3.7z"/></svg></a>
 <a class="wafab" href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#fff" stroke="none"/></svg></a>
 
@@ -806,11 +816,15 @@ const upd = () => {
   $("ready").hidden = true;
 };
 ["plan","method"].forEach(id => $(id).addEventListener("change", () => { $("err").hidden = true; }));
-const openTerms = () => { const t = $("terms"); t.open = true; t.scrollIntoView({behavior:"smooth", block:"start"}); };
-if (location.hash === "#terms") openTerms();
-window.addEventListener("hashchange", () => { if (location.hash === "#terms") openTerms(); });
+const dlg = $("faqDlg");
+const openFaq = () => { if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); } };
+const openTerms = () => { openFaq(); const t = $("terms"); t.open = true; setTimeout(() => t.scrollIntoView({behavior:"smooth", block:"start"}), 60); };
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+const fromHash = () => { if (location.hash === "#terms") openTerms(); else if (location.hash === "#faq") openFaq(); };
+fromHash(); window.addEventListener("hashchange", fromHash);
 document.addEventListener("click", e => {
   if (e.target.closest("[data-terms]")) { e.preventDefault(); openTerms(); return; }
+  if (e.target.closest("[data-faq]")) { e.preventDefault(); openFaq(); return; }
   const c = e.target.closest("[data-copy]");
   if (c) { navigator.clipboard.writeText(c.dataset.copy).then(() => { c.textContent = "Copied"; setTimeout(() => c.textContent = "Copy", 1500); }).catch(() => { c.textContent = "Copy failed"; }); return; }
   const b = e.target.closest("[data-plan]");
