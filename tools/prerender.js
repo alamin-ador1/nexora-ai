@@ -7,6 +7,7 @@ const file = path.join(__dirname, "..", "index.html");
   const b = await chromium.launch(), p = await b.newPage();
   await p.route(/^https?:/, r => r.abort());
   await p.goto("file://" + file);
+  await p.evaluate(() => document.querySelectorAll("[data-clone]").forEach(e => e.remove()));
   const out = await p.evaluate(() => ({ plans: document.getElementById("plans").innerHTML, plans2: document.getElementById("plans2").innerHTML }));
   await b.close();
   let s = fs.readFileSync(file, "utf8");
