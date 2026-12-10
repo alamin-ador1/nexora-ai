@@ -75,7 +75,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta .btn.ghost{color:#93c5fd;border-color:#3b82f6}}
 .hero{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--blue2) 22%,transparent),transparent 60%),radial-gradient(90% 80% at 100% 10%,color-mix(in srgb,#7c3aed 14%,transparent),transparent 60%);padding-bottom:24px}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
-.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:grid;align-content:center;box-sizing:border-box}
+.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;box-sizing:border-box}
 .hwhy{margin-top:clamp(24px,4vh,44px);scroll-margin-top:90px}
 .hwhy-t{margin:0 0 12px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}
 .hwhy .why{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -101,18 +101,22 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 .heroart svg{display:block;width:100%;height:auto;max-height:340px}
 @media(prefers-reduced-motion:no-preference){.flt{animation:fl 5s ease-in-out infinite}.d2{animation-delay:-1.6s}.d3{animation-delay:-3.2s}@keyframes fl{50%{transform:translateY(-5px)}}}
 .plans{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:36px}
-.pnav{display:none}
-@media(max-width:760px){
-.plans#plans,.plans#plans2{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:calc(2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px));padding:22px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.plans#plans::-webkit-scrollbar,.plans#plans2::-webkit-scrollbar{display:none}
-.plans#plans2>.plan{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;grid-column:auto}
-.plans#plans>.plan{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;grid-column:auto}
+#plansec>.wrap,#creator>.wrap,.hero>.wrap{width:100%}
+#plansec,#creator{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;box-sizing:border-box;scroll-margin-top:70px}
+.plans#plans,.plans#plans2{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:22px 4px 18px;margin:0 -4px;scroll-padding-inline:4px;scrollbar-width:none}
+.plans#plans>.plan,.plans#plans2>.plan{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;grid-column:auto}
+@media(max-width:1000px){.plans#plans>.plan,.plans#plans2>.plan{flex-basis:calc((100% - 18px)/2)}}
 .pnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
 .pdots{display:flex;gap:7px}
 .pdots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:color-mix(in srgb,var(--blue2) 30%,transparent);cursor:pointer;transition:width .25s,background .25s}
 .pdots button[aria-current=true]{width:24px;background:var(--blue)}
 .parr{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--blue);font:700 22px/1 Poppins,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
 .parr:disabled{opacity:.35}
+@media(max-width:760px){
+.plans#plans,.plans#plans2{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:calc(2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px));padding:22px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.plans#plans::-webkit-scrollbar,.plans#plans2::-webkit-scrollbar{display:none}
+.plans#plans2>.plan{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;grid-column:auto}
+.plans#plans>.plan{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;grid-column:auto}
 }
 .plan{grid-column:span 3;position:relative;border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 30px -14px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.25);background:var(--g)}
 .plan.big{grid-column:span 3;padding:28px}
@@ -794,11 +798,15 @@ upd();
 document.querySelectorAll(".qsteps a").forEach(a => a.addEventListener("click", () => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; setTimeout(() => { t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1200); }, 350); }));
 const carousel = (trackId, navId, sel) => {
   const track = $(trackId), nav = $(navId), dots = nav.querySelector(".pdots"), arr = nav.querySelectorAll(".parr"), cards = () => [...track.querySelectorAll(sel)];
-  dots.innerHTML = cards().map((c, i) => `<button type="button" aria-label="Item ${i + 1}"></button>`).join("");
-  const cur = () => { const mid = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = 1e9; cards().forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
-  const go = i => { const c = cards()[Math.max(0, Math.min(i, cards().length - 1))]; track.scrollTo({left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: "smooth"}); };
-  const mark = () => { const k = cur(); [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === k)); arr[0].disabled = k === 0; arr[1].disabled = k === cards().length - 1; };
-  let raf; track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, {passive: true});
+  let raf;
+  const padL = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const maxIdx = () => { const lim = track.scrollWidth - track.clientWidth + 2; let m = 0; cards().forEach((c, i) => { if (c.offsetLeft - padL() <= lim) m = i; }); return m; };
+  const cur = () => { const x = track.scrollLeft, mx = maxIdx(); let best = 0, bd = 1e9; cards().forEach((c, i) => { if (i > mx) return; const d = Math.abs(c.offsetLeft - padL() - x); if (d < bd) { bd = d; best = i; } }); return best; };
+  const go = i => { const c = cards()[Math.max(0, Math.min(i, maxIdx()))]; track.scrollTo({left: c.offsetLeft - padL(), behavior: "smooth"}); };
+  const build = () => { const n = maxIdx() + 1; if (dots.children.length !== n) dots.innerHTML = Array.from({length: n}, (_, i) => `<button type="button" aria-label="Go to card ${i + 1}"></button>`).join(""); nav.hidden = n < 2; };
+  const mark = () => { build(); const k = cur(); [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === k)); arr[0].disabled = k === 0; arr[1].disabled = k >= maxIdx(); };
+  addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); });
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, {passive: true});
   dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...dots.children].indexOf(b)); });
   arr.forEach(b => b.addEventListener("click", () => go(cur() + +b.dataset.dir)));
   mark();
@@ -811,7 +819,7 @@ const carousel = (trackId, navId, sel) => {
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }, {threshold: 0.5}).observe(track);
   setInterval(() => {
     if (!seen || document.hidden || Date.now() < holdUntil || track.scrollWidth <= track.clientWidth + 2) return;
-    const k = cur(); go(k >= cards().length - 1 ? 0 : k + 1);
+    const k = cur(); go(k >= maxIdx() ? 0 : k + 1);
   }, 10000);
 };
 carousel("plans", "pnav", ".plan");
