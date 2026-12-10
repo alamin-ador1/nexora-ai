@@ -78,7 +78,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;box-sizing:border-box}
 .hwhy{margin-top:clamp(24px,4vh,44px);scroll-margin-top:90px}
 .hwhy-t{margin:0 0 12px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}
-.hl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .hl li{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--hc) 45%,var(--line));box-shadow:0 10px 26px -16px var(--hc),inset 0 0 0 1px color-mix(in srgb,var(--hc) 10%,transparent)}
 .hl li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hc)}
 .hl li::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--hc) 22%,transparent) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;pointer-events:none}
@@ -88,8 +88,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .hwhy .wi{grid-column:auto;padding:14px;gap:12px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px)}
 .hwhy .wic{width:42px;height:42px;border-radius:12px}.hwhy .wic svg{width:24px;height:24px}
 .hwhy .wi b{font-size:15px}.hwhy .wi p{font-size:13px;line-height:1.45}
-@media(max-width:1000px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.hl{gap:8px}.hl li{padding:12px;gap:10px}.hl b{font-size:14px}.hlic{width:36px;height:36px}.hlic svg{width:20px;height:20px}}
+
+@media(max-width:600px){.hl{gap:8px}.hl li{flex-direction:column;text-align:center;padding:12px 8px;gap:8px}.hl li::before{left:0;right:0;top:0;bottom:auto;width:auto;height:4px}.hl b{font-size:13px}.hlic{width:36px;height:36px}.hlic svg{width:20px;height:20px}}
 h1{font-style:italic;font-weight:800;font-size:clamp(38px,5.6vw,64px);line-height:1.05;letter-spacing:-.025em;margin:0}
 h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:0 .3em .05em;border-radius:.35em;transform:skew(-6deg)}
 .lead{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:34em}
@@ -504,7 +504,6 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <li style="--hc:#f59e0b"><span class="hlic"><svg viewBox="0 0 24 24"><path d="M12 2 21 5.5v6c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11v-6z" fill="#ffd21f"/><path d="m8 12 3 3 5-6" stroke="#0b1a4a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Full Warranty</b></li>
       <li style="--hc:#3b82f6"><span class="hlic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><path d="m3 7 9 6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span><b>Personal Email Activation</b></li>
       <li style="--hc:#16a34a"><span class="hlic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M13 5 8 13h4l-1 6 5-8h-4z" fill="#fff"/></svg></span><b>Fast Activation</b></li>
-      <li style="--hc:#22c55e"><span class="hlic"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#16a34a" stroke="none"/></svg></span><b>WhatsApp Support</b></li>
     </ul>
   </div>
 </div></section>
