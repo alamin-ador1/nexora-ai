@@ -94,10 +94,10 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 .plans{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:36px}
 .pnav{display:none}
 @media(max-width:760px){
-.plans#plans,.plans#plans2{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(5vw,16px));padding:22px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.plans#plans,.plans#plans2{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:calc(2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px));padding:22px max(5vw,16px) 14px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .plans#plans::-webkit-scrollbar,.plans#plans2::-webkit-scrollbar{display:none}
-.plans#plans2>.plan{flex:0 0 86%;scroll-snap-align:center;grid-column:auto}
-.plans#plans>.plan{flex:0 0 86%;scroll-snap-align:center;grid-column:auto}
+.plans#plans2>.plan{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;grid-column:auto}
+.plans#plans>.plan{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;grid-column:auto}
 .pnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
 .pdots{display:flex;gap:7px}
 .pdots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:color-mix(in srgb,var(--blue2) 30%,transparent);cursor:pointer;transition:width .25s,background .25s}
