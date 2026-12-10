@@ -75,6 +75,15 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta .btn.ghost{color:#93c5fd;border-color:#3b82f6}}
 .hero{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--blue2) 22%,transparent),transparent 60%),radial-gradient(90% 80% at 100% 10%,color-mix(in srgb,#7c3aed 14%,transparent),transparent 60%);padding-bottom:24px}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:grid;align-content:center;box-sizing:border-box}
+.hwhy{margin-top:clamp(24px,4vh,44px);scroll-margin-top:90px}
+.hwhy-t{margin:0 0 12px;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue2)}
+.hwhy .why{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hwhy .wi{grid-column:auto;padding:14px;gap:12px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px)}
+.hwhy .wic{width:42px;height:42px;border-radius:12px}.hwhy .wic svg{width:24px;height:24px}
+.hwhy .wi b{font-size:15px}.hwhy .wi p{font-size:13px;line-height:1.45}
+@media(max-width:1000px){.hwhy .why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hwhy .why{gap:8px}.hwhy .wi{flex-direction:column;gap:8px;padding:12px}.hwhy .wi p{font-size:12px}}
 h1{font-style:italic;font-weight:800;font-size:clamp(38px,5.6vw,64px);line-height:1.05;letter-spacing:-.025em;margin:0}
 h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:0 .3em .05em;border-radius:.35em;transform:skew(-6deg)}
 .lead{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:34em}
@@ -361,6 +370,7 @@ details p{margin:8px 0 0;color:var(--soft)}
 .hero h1{animation:up .7s ease-out backwards}
 .hero .lead,.hero .brands{animation:up .7s .12s ease-out backwards}
 .cta,.badges{animation:up .7s .22s ease-out backwards}
+.hwhy .wi{animation:up .6s ease-out backwards}.hwhy .wi:nth-child(1){animation-delay:.3s}.hwhy .wi:nth-child(2){animation-delay:.4s}.hwhy .wi:nth-child(3){animation-delay:.5s}.hwhy .wi:nth-child(4){animation-delay:.6s}
 .heroart{animation:pop .8s .2s ease-out backwards}
 h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--blue2),var(--blue));background-size:200% 100%;animation:shine 5s linear infinite}
 .plan{animation:up .6s ease-out backwards}
@@ -397,11 +407,6 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <h1>Premium <span>AI Subscriptions</span></h1>
       <p class="lead">Get your favorite AI tools at the best price.</p>
       <div class="cta"><a class="btn pri big" href="#plans">View Plans</a><a class="btn ghost big" href="#order">Order Now <span aria-hidden="true">→</span></a></div>
-      <ul class="badges">
-        <li><svg viewBox="0 0 24 24"><path d="M12 2 21 5.5v6c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11v-6z" fill="#ffd21f"/><path d="m8 12 3 3 5-6" stroke="#0b1a4a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Full Warranty</li>
-        <li><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><path d="m3 7 9 6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>Personal Email Activation</li>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M13 5 8 13h4l-1 6 5-8h-4z" fill="#fff"/></svg>Fast Activation</li>
-      </ul>
     </div>
     <div class="heroart" aria-label="Order confirmed: payment received and subscription activated">
       <svg viewBox="0 0 420 300" role="img" font-family="Poppins,sans-serif">
@@ -451,7 +456,19 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       </svg>
     </div>
   </div>
-  <h2 class="sec" style="margin-top:44px">Popular plans</h2>
+  <div class="hwhy" id="why">
+    <p class="hwhy-t">Why Nexora AI?</p>
+    <div class="why">
+    <div class="wi"><span class="wic" style="background:#fef3c7"><svg viewBox="0 0 24 24"><path d="M12 2 21 5.5v6c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11v-6z" fill="#ffd21f"/><path d="m8 12 3 3 5-6" stroke="#0b1a4a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Full warranty</b><p class="bn">মেয়াদের মধ্যে সমস্যা হলে ঠিক করে দেব বা রিপ্লেস করে দেব।</p></div></div>
+    <div class="wi"><span class="wic" style="background:#dbeafe"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><path d="m3 7 9 6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span><div><b>Your own email</b><p class="bn">আপনার নিজের Personal Email এ Active, আলাদা account লাগবে না।</p></div></div>
+    <div class="wi"><span class="wic" style="background:#dcfce7"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M13 5 8 13h4l-1 6 5-8h-4z" fill="#fff"/></svg></span><div><b>Fast activation</b><p class="bn">Payment confirm হলে সাধারণত কয়েক ঘণ্টার মধ্যে Active।</p></div></div>
+    <div class="wi"><span class="wic" style="background:#dcfce7"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#16a34a" stroke="none"/></svg></span><div><b>Real support on WhatsApp</b><p>Talk to a real person before and after you buy.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="plansec"><div class="wrap">
+  <h2 class="sec">Popular plans</h2>
   <p class="sub bn">1 মাস ও 1 বছরের প্ল্যান · Full Warranty সহ</p>
   <div class="plans" id="plans" style="margin-top:0"><!--plans-->
   <article class="plan big" style="--g:linear-gradient(140deg,#4c1d95,#7c3aed);--glow:#7c3aed">
@@ -592,17 +609,6 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       </div>
       </div>
     </form>
-  </div>
-</div></section>
-
-<section class="band" id="why"><div class="wrap">
-  <h2 class="sec">Why Nexora AI?</h2>
-  <p class="sub bn">কেন আমাদের থেকে কিনবেন</p>
-  <div class="why">
-    <div class="wi"><span class="wic" style="background:#fef3c7"><svg viewBox="0 0 24 24"><path d="M12 2 21 5.5v6c0 5.5-3.8 9.6-9 11-5.2-1.4-9-5.5-9-11v-6z" fill="#ffd21f"/><path d="m8 12 3 3 5-6" stroke="#0b1a4a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Full warranty</b><p class="bn">মেয়াদের মধ্যে সমস্যা হলে ঠিক করে দেব বা রিপ্লেস করে দেব।</p></div></div>
-    <div class="wi"><span class="wic" style="background:#dbeafe"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><path d="m3 7 9 6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span><div><b>Your own email</b><p class="bn">আপনার নিজের Personal Email এ Active, আলাদা account লাগবে না।</p></div></div>
-    <div class="wi"><span class="wic" style="background:#dcfce7"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M13 5 8 13h4l-1 6 5-8h-4z" fill="#fff"/></svg></span><div><b>Fast activation</b><p class="bn">Payment confirm হলে সাধারণত কয়েক ঘণ্টার মধ্যে Active।</p></div></div>
-    <div class="wi"><span class="wic" style="background:#dcfce7"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#16a34a" stroke="none"/></svg></span><div><b>Real support on WhatsApp</b><p>Talk to a real person before and after you buy.</p></div></div>
   </div>
 </div></section>
 
