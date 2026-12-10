@@ -874,7 +874,7 @@ const carousel = (trackId, navId, sel) => {
   dots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) go([...dots.children].indexOf(b)); });
   arr.forEach(b => b.addEventListener("click", () => go(cur() + +b.dataset.dir)));
   mark();
-  // auto-advance every 10s while the carousel is on screen; pause after the customer touches it
+  // auto-advance every 5s while the carousel is on screen; pause after the customer touches it
   let seen = false, holdUntil = 0;
   const hold = () => { holdUntil = Date.now() + 15000; };
   ["pointerdown", "touchstart", "wheel", "keydown"].forEach(ev => track.addEventListener(ev, hold, {passive: true}));
@@ -884,7 +884,7 @@ const carousel = (trackId, navId, sel) => {
   setInterval(() => {
     if (!seen || document.hidden || Date.now() < holdUntil || track.scrollWidth <= track.clientWidth + 2) return;
     const k = cur(); go(k >= maxIdx() ? 0 : k + 1);
-  }, 10000);
+  }, 5000);
 };
 carousel("plans", "pnav", ".plan");
 carousel("plans2", "pnav2", ".plan");
