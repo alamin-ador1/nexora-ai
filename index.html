@@ -132,24 +132,22 @@ h1 span{display:inline-block;background:linear-gradient(90deg,var(--blue),var(--
 }
 @media(min-width:761px){
 #plansec,#creator{padding-top:clamp(14px,3vh,36px);padding-bottom:clamp(14px,3vh,36px)}
-#plansec .sec,#creator .sec{font-size:clamp(26px,3vw,36px);margin-bottom:4px}
+#plansec .sec,#creator .sec{font-size:clamp(28px,3.2vw,40px);margin-bottom:4px}
 #plansec .sub,#creator .sub{margin:0 0 4px}
-#plansec .plans,#creator .plans{padding-top:20px;padding-bottom:12px}
-#plansec .plan,#creator .plan{padding:18px;gap:10px}
-#plansec .price,#creator .price{padding:8px 12px;border-radius:14px}
-#plansec .price b,#creator .price b{font-size:clamp(28px,4.6vh,42px)}
-#plansec .plan h3,#creator .plan h3{font-size:20px}
-#plansec .ic,#creator .ic{width:42px;height:42px}
-#plansec .plan ul,#creator .plan ul{gap:2px;font-size:13.5px}
-#plansec .best,#creator .best{font-size:13px}
-#plansec .plan .btn,#creator .plan .btn{min-height:40px;padding-top:8px;padding-bottom:8px}
-#plansec .bonly,#creator .bonly{padding:5px 10px}
+#plansec .plans,#creator .plans{padding-top:22px;padding-bottom:14px}
+#plansec .plan,#creator .plan{padding:clamp(18px,2.6vh,26px);gap:clamp(9px,1.5vh,14px)}
+#plansec .price,#creator .price{padding:clamp(8px,1.4vh,14px) 12px;border-radius:16px}
+#plansec .price b,#creator .price b{font-size:clamp(32px,5.8vh,54px)}
+#plansec .price small,#creator .price small{font-size:clamp(12px,1.7vh,14px)}
+#plansec .plan h3,#creator .plan h3{font-size:clamp(20px,2.8vh,24px)}
+#plansec .ic,#creator .ic{width:clamp(42px,5.6vh,50px);height:clamp(42px,5.6vh,50px)}
+#plansec .plan ul,#creator .plan ul{gap:clamp(2px,.6vh,6px);font-size:clamp(13.5px,1.95vh,16px)}
+#plansec .best,#creator .best{font-size:clamp(13px,1.8vh,15px)}
+#plansec .plan .btn,#creator .plan .btn{min-height:clamp(40px,5.6vh,50px);font-size:clamp(14px,1.9vh,16px)}
 #plansec .pnav,#creator .pnav{margin-top:2px}
 }
-@media(min-width:761px) and (max-height:760px){
+@media(min-width:761px) and (max-height:680px){
 #plansec .best,#creator .best{display:none}
-#plansec .plan ul,#creator .plan ul{font-size:13px}
-#plansec .price small,#creator .price small{font-size:12px}
 }
 #plansec,#creator{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center;box-sizing:border-box;scroll-margin-top:70px}
 .plans#plans,.plans#plans2{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:22px 4px 18px;margin:0 -4px;scroll-padding-inline:4px;scrollbar-width:none}
