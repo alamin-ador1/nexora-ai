@@ -158,6 +158,14 @@ h2.sec{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;ma
 .fstep{display:grid;gap:14px;align-content:start;padding:24px}
 .fstep+.fstep{border-left:1px solid var(--line)}
 .fstep .fs{margin-top:0}
+.fstep{scroll-margin-top:90px;transition:background .4s}
+.fstep.flash{background:color-mix(in srgb,var(--blue2) 10%,transparent)}
+.qsteps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 22px}
+.qsteps a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+.qsteps a i{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
+.qsteps a:hover{border-color:var(--blue2);transform:translateY(-2px);text-decoration:underline}
+.qsteps b{color:var(--soft);font-weight:700}
+@media(max-width:600px){.qsteps{gap:6px}.qsteps a{font-size:13px;padding:6px 12px 6px 6px}.qsteps b{display:none}}
 .crow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
 .crow>a{margin-top:0}
 .fstep .paybox .bkr{grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.fstep .paybox .bkr span{grid-column:1/-1;font-size:13px}
@@ -378,7 +386,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
 <body>
 <header><div class="nav">
   <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs><path d="M6 34V8l20 22V6h8v28h-6L14 16v18z" fill="url(#lg)"/><path d="M33 1l1.5 3.5L38 6l-3.5 1.5L33 11l-1.5-3.5L28 6l3.5-1.5z" fill="#ffd21f"/></svg><span>Nexora <b>AI</b></span></a>
-  <nav><a href="#plans">Plans</a><a href="#creator">Video &amp; Voice</a><a href="#why">Why us</a><a href="#how">How to buy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#plans">Plans</a><a href="#creator">Video &amp; Voice</a><a href="#why">Why us</a><a href="#order">How to buy</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <a class="btn pri" href="#order">Order now</a>
 </div></header>
 
@@ -550,8 +558,9 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
   <div>
     <h2 class="sec">Order your plan</h2>
     <p class="sub">Three quick steps. Your order comes to us on WhatsApp.</p>
+    <div class="qsteps"><a href="#step1"><i>1</i>Choose plan</a><b aria-hidden="true">→</b><a href="#step2"><i>2</i>Make payment</a><b aria-hidden="true">→</b><a href="#step3"><i>3</i>Send Transaction ID</a></div>
     <form id="f" novalidate>
-      <div class="fstep">
+      <div class="fstep" id="step1">
       <h3 class="fs"><i>1</i>Plan &amp; your details</h3>
       <label>Plan<select id="plan"></select></label>
       <input type="hidden" id="months" value="1">
@@ -560,7 +569,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <label id="emailBox">Email to activate on<input id="email" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
       <p class="shnote" id="shNote" hidden>Shared Account এ আপনার Email লাগবে না। Payment এর পর আমরা WhatsApp এ Login Email ও OTP দিয়ে দেব। মনে রাখবেন: Usage Limit নিয়ে কোনো আপত্তি গ্রহণ করা হবে না।</p>
       </div>
-      <div class="fstep">
+      <div class="fstep" id="step2">
       <h3 class="fs"><i>2</i>Payment</h3>
       <select id="method" hidden><option value="Bank transfer">Bank transfer</option><option>bKash</option><option>Upay</option><option>Nagad</option><option>Rocket</option></select>
       <div class="chips" id="chips" role="group" aria-label="Payment method"></div>
@@ -568,7 +577,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <div class="paybox" id="paybox"></div>
       <div class="sum"><span>Total to pay</span><b id="total">Choose a plan</b></div>
       </div>
-      <div class="fstep">
+      <div class="fstep" id="step3">
       <h3 class="fs"><i>3</i>Confirm your payment</h3>
       <label><span id="senderL">যে Account থেকে টাকা পাঠিয়েছেন</span><input id="sender" inputmode="numeric" autocomplete="off" placeholder="Your bank account number" maxlength="24"></label>
       <label><span id="trxL">Transaction / Reference ID</span><input id="trx" autocomplete="off" autocapitalize="characters" placeholder="e.g. 9BX7K2M4QP" maxlength="24"></label>
@@ -594,16 +603,6 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
     <div class="wi"><span class="wic" style="background:#dbeafe"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3" fill="#3b82f6"/><path d="m3 7 9 6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></span><div><b>Your own email</b><p class="bn">আপনার নিজের Personal Email এ Active, আলাদা account লাগবে না।</p></div></div>
     <div class="wi"><span class="wic" style="background:#dcfce7"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M13 5 8 13h4l-1 6 5-8h-4z" fill="#fff"/></svg></span><div><b>Fast activation</b><p class="bn">Payment confirm হলে সাধারণত কয়েক ঘণ্টার মধ্যে Active।</p></div></div>
     <div class="wi"><span class="wic" style="background:#dcfce7"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="#16a34a" stroke="none"/></svg></span><div><b>Real support on WhatsApp</b><p>Talk to a real person before and after you buy.</p></div></div>
-  </div>
-</div></section>
-
-<section class="band" id="how"><div class="wrap">
-  <h2 class="sec">How to buy: 3 steps</h2>
-  <p class="sub bn">কিভাবে কিনবেন · Payment confirm হলে সাধারণত কয়েক ঘণ্টার মধ্যে Active</p>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Choose plan</h3><p>Pick a plan above and tap Order now.</p></div>
-    <div class="step"><div class="n">2</div><h3>Make payment</h3><p>Pay by Bank transfer (recommended), bKash, Nagad, Rocket or Upay. The details are in the order form.</p></div>
-    <div class="step"><div class="n">3</div><h3>Send Transaction ID → Get activated</h3><p>Confirm your order with the Transaction ID. It opens WhatsApp, and we activate your plan.</p></div>
   </div>
 </div></section>
 
@@ -650,7 +649,7 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
       <p>Premium AI subscriptions in Bangladesh. Activated on your own email, with full warranty.</p>
       <div class="fsoc"><a href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/1G6ZxxzreU/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.2h-3c-3.2 0-3.9 2.4-3.9 3.9v2.4H8v3.7h2.1V22H14V12.2h2.8l.4-3.7z"/></svg></a></div>
     </div>
-    <div class="fcol"><h4>Quick links</h4><a href="#plans">Plans</a><a href="#how">How to buy</a><a href="#faq">FAQ</a><a href="#order">Order now</a><a href="#terms" data-terms>Terms &amp; Refund</a></div>
+    <div class="fcol"><h4>Quick links</h4><a href="#plans">Plans</a><a href="#order">How to buy</a><a href="#faq">FAQ</a><a href="#order">Order now</a><a href="#terms" data-terms>Terms &amp; Refund</a></div>
     <div class="fcol" id="contact"><h4>Contact</h4><a href="https://wa.me/message/ZBPTXZ5AGFSLN1" target="_blank" rel="noopener">WhatsApp: 01995898170</a><a href="https://www.facebook.com/share/1G6ZxxzreU/" target="_blank" rel="noopener">Facebook: Nexora AI</a><span>Operated by a UIU EEE student</span></div>
     <div class="fcol"><h4>We accept</h4><div class="fpay"><img src="img/primebank.png?v=1" alt="Prime Bank"><img src="img/bkash.png?v=2" alt="bKash"><img src="img/nagad.png?v=2" alt="Nagad"><img src="img/rocket.png?v=2" alt="Rocket"><img src="img/upay.png?v=2" alt="Upay"></div></div>
   </div>
@@ -786,6 +785,7 @@ $("f").addEventListener("submit", e => {
   window.location.href = $("walink").href;
 });
 upd();
+document.querySelectorAll(".qsteps a").forEach(a => a.addEventListener("click", () => { const t = document.querySelector(a.getAttribute("href")); if (!t) return; setTimeout(() => { t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1200); }, 350); }));
 const carousel = (trackId, navId, sel) => {
   const track = $(trackId), nav = $(navId), dots = nav.querySelector(".pdots"), arr = nav.querySelectorAll(".parr"), cards = () => [...track.querySelectorAll(sel)];
   dots.innerHTML = cards().map((c, i) => `<button type="button" aria-label="Item ${i + 1}"></button>`).join("");
