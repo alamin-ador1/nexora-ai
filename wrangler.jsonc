@@ -1,6 +1,6 @@
 // Cloudflare Workers settings: serve the built site (index.html, assets/, img/) as static files.
 {
-  "name": "nexora-ai",
+  "name": "shop",
   "compatibility_date": "2025-11-01",
   "workers_dev": true,
   "preview_urls": false,

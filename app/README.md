@@ -2,7 +2,7 @@
 
 The site is built with React + Vite. The built files (`index.html`, `assets/`) live in the
 repository root. Cloudflare Workers (static assets, see ../wrangler.jsonc) deploys them on every push
-and serves the site at https://nexora-ai.nexora-ai-bd.workers.dev/.
+and serves the site at https://shop.nexora-ai-bd.workers.dev/.
 
 - Plans, prices and features: `src/data/plans.js`
 - WhatsApp, payment numbers, bank details, analytics IDs: `src/config.js`
