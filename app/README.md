@@ -1,7 +1,7 @@
 # Nexora AI website (React)
 
 The site is built with React + Vite. The built files (`index.html`, `assets/`) live in the
-repository root, which GitHub Pages serves at https://alamin-ador1.github.io/nexora-ai/.
+repository root, which GitHub Pages serves at https://nexora-ai.github.io/.
 
 - Plans, prices and features: `src/data/plans.js`
 - WhatsApp, payment numbers, bank details, analytics IDs: `src/config.js`
