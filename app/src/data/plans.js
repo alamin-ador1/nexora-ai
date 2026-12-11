@@ -1,0 +1,18 @@
+// ============================================================
+// PLANS: edit prices, features and badges here.
+// cat: "creator" puts a plan in the "AI Video & Voice" section.
+// bankOnly: only bank transfer allowed.  dur: validity text (default "1 month").
+// pop: "Most Popular" badge.  badge: custom yellow badge text.
+// ============================================================
+export const plans = [
+  {id:"claude",name:"Claude",tag:"Pro",price:2720,big:true,pop:true,icon:"claude",g:"linear-gradient(140deg,#4c1d95,#7c3aed)",glow:"#7c3aed",best:"Coding • Long documents • Research",f:["Claude Opus 5.5 & Sonnet 5.5, 1M token context","Cowork agent builds reports, sheets & slides","Claude Code & Deep Research"]},
+  {id:"gptplus",name:"ChatGPT",tag:"Plus",price:2700,big:true,icon:"gpt",g:"linear-gradient(140deg,#065f46,#10a37f)",glow:"#10a37f",best:"Students • Writing • Research • Images",f:["GPT-6.2 Sol with Thinking","Dots agent, Codex & Deep Research","ChatGPT Images 2.5 · no ads"]},
+  {id:"claudemax",name:"Claude",tag:"Max",price:13500,big:true,bankOnly:true,icon:"claude",badge:"For power users",g:"linear-gradient(140deg,#7c2d12,#c2410c)",glow:"#c2410c",best:"Heavy daily use • Developers • Teams",f:["Everything in Claude Pro","Up to 5x more usage than Pro","Priority access when Claude is busy","Early access to new Claude features"]},
+  {id:"claudeyear",name:"Claude",tag:"Pro · 1 Year",price:27000,big:true,bankOnly:true,icon:"claude",dur:"12 months",badge:"Save ৳5,640",g:"linear-gradient(140deg,#1e1b4b,#4338ca)",glow:"#4338ca",best:"Long-term Claude users who want to save",f:["All Claude Pro features for 12 months","Pay once, no monthly renewal","Save ৳5,640 vs paying monthly","Full warranty for the whole year"]},
+  {id:"flikibasic",cat:"creator",name:"Fliki AI",tag:"Basic",price:1100,icon:"fliki",g:"linear-gradient(140deg,#831843,#db2777)",glow:"#db2777",best:"Individuals & creators • AI video",f:["60 credits / month","Export videos up to 5 minutes","1,000 standard + 500 ultra-realistic voices","AI video & image generation","50 projects / month · 200 scenes per video"]},
+  {id:"flikistd",cat:"creator",name:"Fliki AI",tag:"Standard",price:3600,pop:true,icon:"fliki",g:"linear-gradient(140deg,#701a75,#c026d3)",glow:"#c026d3",best:"Professionals & brands",f:["180 credits / month","Export videos up to 15 minutes","1,000 standard + 500 ultra-realistic voices","Full access to AI video & avatars","50+ series / month · brand kits & assets"]},
+  {id:"elevenstarter",cat:"creator",name:"ElevenLabs",tag:"Starter",price:870,icon:"eleven",g:"linear-gradient(140deg,#1e1b4b,#5b21b6)",glow:"#5b21b6",best:"Creators starting with AI voice",f:["30k credits / month","20 Studio projects","Instant voice cloning","Dubbing Studio access","Commercial license for speech & music"]},
+  {id:"elevencreator",cat:"creator",name:"ElevenLabs",tag:"Creator",price:3000,pop:true,icon:"eleven",g:"linear-gradient(140deg,#0f172a,#7c3aed)",glow:"#7c3aed",best:"Professionals & heavy users",f:["121k credits / month","1,000 Studio projects","Professional voice cloning","192 kbps quality audio","Extra credits with pay as you go"]},
+  {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",best:"Daily chat • Study",f:["Unlimited chat with GPT-6 Luna","More uploads, images & voice than free","Projects & memory · may show ads"]},
+  {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",best:"X creators • Image & video",f:["Grok + Grok Bot + Cursor + X Premium","More chat, voice, image & video","Blue checkmark on X"]},
+];
