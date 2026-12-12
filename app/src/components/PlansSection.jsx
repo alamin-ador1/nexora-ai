@@ -11,7 +11,8 @@ export default function PlansSection({ groups, plans, onOrder }) {
   const show = id => { const d = refs.current[id]; if (d && !d.open) { d.showModal ? d.showModal() : d.setAttribute("open", ""); setOpen(id); } };
   const hide = id => { const d = refs.current[id]; if (d && d.open) { d.close ? d.close() : d.removeAttribute("open"); } setOpen(null); };
 
-  const list = groups.map(g => ({ ...g, items: plans.filter(p => p.cat === g.cat) })).filter(g => g.items.length);
+  // packs in each service: cheapest first
+  const list = groups.map(g => ({ ...g, items: plans.filter(p => p.cat === g.cat).sort((a, b) => a.price - b.price) })).filter(g => g.items.length);
 
   return (
     <section className="band psec" id="plans"><div className="wrap">
