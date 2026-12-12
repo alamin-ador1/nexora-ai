@@ -20,7 +20,9 @@ export default function Effects() {
       const r = el.getBoundingClientRect(), s = document.createElement("span"), d = Math.max(r.width, r.height) * 2;
       s.className = "ripple"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
       if (getComputedStyle(el).position === "static") el.style.position = "relative";
-      el.style.overflow = "hidden"; el.appendChild(s); setTimeout(() => s.remove(), 650);
+      // the ripple lives in its own clipped layer, so badges that stick out of the button (like "Best") stay visible
+      const box = document.createElement("span"); box.className = "ripple-box"; box.appendChild(s);
+      el.appendChild(box); setTimeout(() => box.remove(), 650);
     };
     addEventListener("pointerdown", ripple);
 
