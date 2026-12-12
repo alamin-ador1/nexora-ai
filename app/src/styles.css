@@ -337,7 +337,7 @@ details p{margin:8px 0 0;color:var(--soft)}
 @media all{
 .plan{transition:transform .25s,box-shadow .25s}.plan:hover{transform:translateY(-6px)}
 @keyframes up{from{opacity:0;transform:translateY(22px)}}
-.rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease-out;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .sec.rv{transform:translateX(-24px)}.sec.rv.in{transform:none}
 .fbfab{animation:fabin .6s .6s cubic-bezier(.3,1.6,.5,1) backwards,wig 6s 3s ease-in-out infinite}
@@ -401,8 +401,6 @@ details p{margin:8px 0 0;color:var(--soft)}
 .hlic{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.hl li:hover .hlic{transform:rotate(-10deg) scale(1.12)}
 .heroart{animation:pop .8s .2s ease-out backwards}
 h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--blue2),var(--blue));background-size:200% 100%;animation:shine 5s linear infinite}
-.plan{animation:up .6s ease-out backwards}
-.plan:nth-child(1){animation-delay:.25s}.plan:nth-child(2){animation-delay:.35s}.plan:nth-child(3){animation-delay:.45s}.plan:nth-child(4){animation-delay:.55s}.plan:nth-child(5){animation-delay:.65s}
 .crown{animation:bob 2.6s ease-in-out infinite}
 .chk{stroke-dasharray:1;animation:draw .7s .9s ease-out backwards}
 .ring{transform-box:fill-box;transform-origin:center;animation:ringp 2.4s ease-in-out infinite}
@@ -478,14 +476,11 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
 @keyframes bobi{50%{transform:translateY(-5px) rotate(-4deg)}}
 .ptile:hover .pgo{animation:nudge .8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(5px)}}
-.pn{animation:pnp 2.8s ease-in-out infinite}
 @keyframes pnp{50%{background:rgba(255,255,255,.3)}}
-.pdlg[open]{animation:dlgin .4s cubic-bezier(.2,.9,.3,1.2)}
-.pdlg[open]::backdrop{animation:bdin .3s ease-out}
-@keyframes dlgin{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.pdlg[open]{animation:dlgin .22s ease-out}
+.pdlg[open]::backdrop{animation:bdin .2s ease-out}
+@keyframes dlgin{from{opacity:0;transform:translateY(12px) scale(.98)}}
 @keyframes bdin{from{opacity:0}}
-.pdlg[open] .plan{animation:up .55s ease-out backwards}
-.pdlg[open] .plan:nth-child(2){animation-delay:.1s}.pdlg[open] .plan:nth-child(3){animation-delay:.2s}
 .dlg[open]:not(.pdlg){animation:dlgin .35s ease-out}
 .totop.show{animation:none}
 .fbrand .logo svg{animation:bobi 4s ease-in-out infinite}

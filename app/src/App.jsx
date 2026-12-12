@@ -47,17 +47,17 @@ export default function App() {
   // sections and cards slide in as they scroll into view
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
-    const groups = [".sec", ".sub", ".ptile", ".fstep", ".fbrand", ".fcol"];
+    const groups = [".sec", ".sub", ".fstep", ".fbrand", ".fcol"];
     const vh = innerHeight;
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target; io.unobserve(el); el.classList.add("in");
-      setTimeout(() => el.classList.remove("rv", "in"), 900 + parseFloat(el.style.getPropertyValue("--d") || 0) * 1000);
+      setTimeout(() => el.classList.remove("rv", "in"), 450 + parseFloat(el.style.getPropertyValue("--d") || 0) * 1000);
     }), { rootMargin: "0px 0px -8% 0px" });
     groups.forEach(sel => document.querySelectorAll(sel).forEach(el => {
       if (el.closest(".hero") || el.getBoundingClientRect().top < vh || getComputedStyle(el.parentElement).overflowX === "auto") return;
       const sib = [...el.parentElement.children].filter(x => x.matches(sel)).indexOf(el);
-      el.style.setProperty("--d", (Math.min(sib, 6) * 0.08).toFixed(2) + "s");
+      el.style.setProperty("--d", (Math.min(sib, 3) * 0.04).toFixed(2) + "s");
       el.classList.add("rv"); io.observe(el);
     }));
     return () => io.disconnect();
