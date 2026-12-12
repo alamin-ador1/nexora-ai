@@ -17,6 +17,8 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans }) {
   const [err, setErr] = useState("");
   const [ready, setReady] = useState(null);   // { text, link } after a valid order
   const totalRef = useRef(null);
+  const [shown, setShown] = useState(null);   // animated total (number) while counting
+  const lastPrice = useRef(0);
 
   const p = plans.find(x => x.id === planId);
   const sh = !!p && !!p.shared;
@@ -28,6 +30,14 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans }) {
 
   useEffect(() => { setErr(""); setReady(null); }, [planId, method]);
   useEffect(() => { const el = totalRef.current; if (!el) return; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }, [total]);
+  useEffect(() => {
+    if (!p) { lastPrice.current = 0; setShown(null); return; }
+    const from = lastPrice.current, to = p.price; lastPrice.current = to;
+    if (from === to) { setShown(null); return; }
+    let raf; const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 600), e = 1 - Math.pow(1 - k, 3); setShown(Math.round(from + (to - from) * e)); if (k < 1) raf = requestAnimationFrame(step); else setShown(null); };
+    raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
+  }, [planId]);
 
   const set = k => e => { setF({ ...f, [k]: e.target.value }); setReady(null); };
 
@@ -96,7 +106,7 @@ export default function OrderForm({ planId, setPlanId, openTerms, plans }) {
                 <p className="pbn">Send Money only. Please do not use Cash Out or Payment.</p>
               </>}
             </div>
-            <div className="sum"><span>Total to pay</span><b id="total" ref={totalRef} className={p ? "" : "none"}>{total}</b></div>
+            <div className="sum"><span>Total to pay</span><b id="total" ref={totalRef} className={p ? "" : "none"}>{shown !== null ? tk(shown) : total}</b></div>
           </div>
           <div className="fstep" id="step3">
             <h3 className="fs"><i>3</i>Confirm your payment</h3>

@@ -5,6 +5,7 @@ import { waSvg, fbSvg } from "./svg.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import PlansSection from "./components/PlansSection.jsx";
+import Effects from "./components/Effects.jsx";
 import OrderForm from "./components/OrderForm.jsx";
 import Footer from "./components/Footer.jsx";
 import FaqDialog from "./components/FaqDialog.jsx";
@@ -45,8 +46,8 @@ export default function App() {
 
   // sections and cards slide in as they scroll into view
   useEffect(() => {
-    if (!("IntersectionObserver" in window) || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-    const groups = [".sec", ".sub", ".fstep", ".fbrand", ".fcol"];
+    if (!("IntersectionObserver" in window)) return;
+    const groups = [".sec", ".sub", ".ptile", ".fstep", ".fbrand", ".fcol"];
     const vh = innerHeight;
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -64,6 +65,7 @@ export default function App() {
 
   return (
     <>
+      <Effects />
       <Header openFaq={openFaq} />
       <Hero />
       <PlansSection groups={GROUPS} plans={plans} onOrder={order} />
