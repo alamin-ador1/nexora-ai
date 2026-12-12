@@ -5,6 +5,7 @@ import { waSvg, fbSvg } from "./svg.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import Carousel from "./components/Carousel.jsx";
+import PlanCard from "./components/PlanCard.jsx";
 import OrderForm from "./components/OrderForm.jsx";
 import Footer from "./components/Footer.jsx";
 import FaqDialog from "./components/FaqDialog.jsx";
@@ -60,6 +61,11 @@ export default function App() {
         <h2 className="sec">Popular plans</h2>
         <p className="sub bn">1 মাস ও 1 বছরের প্ল্যান · Full Warranty সহ</p>
         <Carousel id="plans" items={plans.filter(p => !p.cat)} onOrder={order} label="Plan carousel controls" />
+      </div></section>
+      <section className="band" id="ytsec"><div className="wrap">
+        <h2 className="sec">YouTube Premium</h2>
+        <p className="sub bn">বিজ্ঞাপন ছাড়া YouTube · 1 মাসের প্ল্যান · Full Warranty সহ</p>
+        <div className="plans ytgrid" id="plans3">{plans.filter(p => p.cat === "youtube").map(p => <PlanCard key={p.id} p={p} onOrder={order} />)}</div>
       </div></section>
       <section className="band" id="creator"><div className="wrap">
         <h2 className="sec">AI Video &amp; Voice</h2>

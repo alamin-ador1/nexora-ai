@@ -1,6 +1,6 @@
 // ============================================================
 // PLANS: edit prices, features and badges here.
-// cat: "creator" puts a plan in the "AI Video & Voice" section.
+// cat: "creator" puts a plan in the "AI Video & Voice" section, "youtube" in the "YouTube Premium" section.
 // bankOnly: only bank transfer allowed.  dur: validity text (default "1 month").
 // pop: "Most Popular" badge.  badge: custom yellow badge text.
 // ============================================================
@@ -14,7 +14,7 @@ export const plans = [
   {id:"elevenstarter",cat:"creator",name:"ElevenLabs",tag:"Starter",price:870,icon:"eleven",g:"linear-gradient(140deg,#1e1b4b,#5b21b6)",glow:"#5b21b6",best:"Creators starting with AI voice",f:["30k credits / month","20 Studio projects","Instant voice cloning","Dubbing Studio access","Commercial license for speech & music"]},
   {id:"elevencreator",cat:"creator",name:"ElevenLabs",tag:"Creator",price:3000,pop:true,icon:"eleven",g:"linear-gradient(140deg,#0f172a,#7c3aed)",glow:"#7c3aed",best:"Professionals & heavy users",f:["121k credits / month","1,000 Studio projects","Professional voice cloning","192 kbps quality audio","Extra credits with pay as you go"]},
   {id:"gptgo",name:"ChatGPT",tag:"Go",price:720,icon:"gpt",g:"linear-gradient(140deg,#1e3a8a,#2563eb)",glow:"#2563eb",best:"Daily chat • Study",f:["Unlimited chat with GPT-6 Luna","More uploads, images & voice than free","Projects & memory · may show ads"]},
-  {id:"ytpremium",name:"YouTube",tag:"Premium",price:320,icon:"youtube",g:"linear-gradient(140deg,#7f1d1d,#dc2626)",glow:"#dc2626",best:"Ad-free videos • Music • Offline",f:["No ads on YouTube videos","Background play & downloads","YouTube Music Premium included"]},
-  {id:"ytlite",name:"YouTube",tag:"Premium Lite",price:200,icon:"youtube",g:"linear-gradient(140deg,#450a0a,#b91c1c)",glow:"#b91c1c",best:"Budget ad-free videos",f:["Most videos ad-free","Background play & downloads on most videos","YouTube Music not included"]},
+  {id:"ytpremium",cat:"youtube",name:"YouTube",tag:"Premium",price:320,icon:"youtube",g:"linear-gradient(140deg,#7f1d1d,#dc2626)",glow:"#dc2626",best:"Ad-free videos • Music • Offline",f:["No ads on YouTube videos","Background play & downloads","YouTube Music Premium included"]},
+  {id:"ytlite",cat:"youtube",name:"YouTube",tag:"Premium Lite",price:200,icon:"youtube",g:"linear-gradient(140deg,#450a0a,#b91c1c)",glow:"#b91c1c",best:"Budget ad-free videos",f:["Most videos ad-free","Background play & downloads on most videos","YouTube Music not included"]},
   {id:"grok",name:"Grok AI",tag:"Plus",price:1110,icon:"grok",g:"linear-gradient(140deg,#0b1020,#334155)",glow:"#334155",best:"X creators • Image & video",f:["Grok + Grok Bot + Cursor + X Premium","More chat, voice, image & video","Blue checkmark on X"]},
 ];
