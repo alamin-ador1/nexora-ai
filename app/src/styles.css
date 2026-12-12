@@ -230,6 +230,7 @@ input:focus,select:focus{outline:2px solid var(--blue2);outline-offset:1px}
 .gic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--g)}
 .gic svg{width:26px;height:26px}
 .ic.claude,.gic.claude{background:#fff}
+.ic.youtube,.gic.youtube{background:#fff}
 .ic.fliki,.gic.fliki{background:linear-gradient(140deg,#ec4899,#be185d)}
 .ic.eleven,.gic.eleven{background:#0b0b0f}
 .gtx{flex:1;min-width:0}
