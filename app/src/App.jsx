@@ -4,7 +4,6 @@ import { track, WA_LINK, FB_LINK } from "./config.js";
 import { waSvg, fbSvg } from "./svg.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import Carousel from "./components/Carousel.jsx";
 import PlanCard from "./components/PlanCard.jsx";
 import OrderForm from "./components/OrderForm.jsx";
 import Footer from "./components/Footer.jsx";
@@ -15,7 +14,9 @@ const SECTIONS = [
   { id: "plans", cat: "chatgpt", title: "ChatGPT", sub: "ChatGPT Plus ও Go · 1 মাসের প্ল্যান · Full Warranty সহ" },
   { id: "claude", cat: "claude", title: "Claude", sub: "Claude Pro, Max ও 1 বছরের প্ল্যান · Full Warranty সহ" },
   { id: "grok", cat: "grok", title: "Grok AI", sub: "Grok Plus · 1 মাসের প্ল্যান · Full Warranty সহ" },
-  { id: "ytsec", cat: "youtube", title: "YouTube Premium", sub: "বিজ্ঞাপন ছাড়া YouTube · 1 মাসের প্ল্যান · Full Warranty সহ" }
+  { id: "ytsec", cat: "youtube", title: "YouTube Premium", sub: "বিজ্ঞাপন ছাড়া YouTube · 1 মাসের প্ল্যান · Full Warranty সহ" },
+  { id: "creator", cat: "fliki", title: "Fliki AI", sub: "লেখা থেকে AI ভিডিও · 1 মাসের প্ল্যান · Full Warranty সহ" },
+  { id: "elevenlabs", cat: "elevenlabs", title: "ElevenLabs", sub: "AI ভয়েস, ভয়েসওভার ও ডাবিং · 1 মাসের প্ল্যান · Full Warranty সহ" }
 ];
 
 // plans with an "until" date disappear after that date
@@ -76,11 +77,6 @@ export default function App() {
           </div></section>
         );
       })}
-      <section className="band" id="creator"><div className="wrap">
-        <h2 className="sec">AI Video &amp; Voice</h2>
-        <p className="sub bn">Fliki AI ও ElevenLabs · 1 মাসের প্ল্যান · Full Warranty সহ</p>
-        <Carousel id="plans2" items={plans.filter(p => p.cat === "creator")} onOrder={order} label="Creator plan carousel controls" />
-      </div></section>
       <OrderForm planId={planId} setPlanId={setPlanId} openTerms={openTerms} plans={plans} />
       <Footer openFaq={openFaq} openTerms={openTerms} />
       <FaqDialog ref={dlg} close={closeFaq} />
