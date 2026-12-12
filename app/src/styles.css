@@ -427,3 +427,21 @@ h1 span{background:linear-gradient(90deg,var(--blue),var(--blue2),#7dd3fc,var(--
 .pgrid.n1{grid-template-columns:minmax(0,1fr);max-width:600px;margin-inline:auto}
 @media(max-width:1000px){.pgrid.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.pgrid.n3,.pgrid.n2{grid-template-columns:minmax(0,1fr)}}
+.ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.ptile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:210px;padding:22px 24px;border:0;border-radius:24px;background:var(--g);color:#fff;text-align:left;font:inherit;cursor:pointer;box-shadow:0 14px 34px -16px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.22);transition:transform .25s,box-shadow .25s}
+.ptile:hover{transform:translateY(-6px);box-shadow:0 22px 44px -16px var(--glow),inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.ptile:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.ptop{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:4px}
+.ptile .ic{width:52px;height:52px}
+.pn{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.pt{font-family:Poppins,sans-serif;font-size:26px;font-weight:800;font-style:italic;line-height:1.1}
+.ps{font-size:14px;opacity:.9}
+.pf{font-size:14px;opacity:.95}.pf b{font-size:24px;font-weight:800;font-style:italic;margin-left:4px}
+.pgo{margin-top:auto;background:#fff;color:#0b1a4a;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;transition:background .2s}
+.ptile:hover .pgo{background:var(--yel)}
+.pdlg{width:min(1180px,calc(100vw - 32px));max-height:92vh;background:var(--bg)}
+.pdlg .dlgb{padding:4px 20px 24px}
+.pdlg .pgrid{padding-top:24px}
+@media(max-width:1000px){.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ptiles{gap:12px}.ptile{min-height:0;padding:16px;border-radius:20px;gap:6px}.ptile .ic{width:42px;height:42px}.pt{font-size:20px}.ps{font-size:12.5px}.pf b{font-size:19px}.pgo{font-size:13px;padding:6px 12px}.pn{font-size:11px;padding:2px 8px}.pdlg .dlgb{padding:4px 12px 16px}}
+#order{scroll-margin-top:70px}

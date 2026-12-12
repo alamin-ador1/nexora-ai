@@ -4,19 +4,19 @@ import { track, WA_LINK, FB_LINK } from "./config.js";
 import { waSvg, fbSvg } from "./svg.js";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import PlanCard from "./components/PlanCard.jsx";
+import PlansSection from "./components/PlansSection.jsx";
 import OrderForm from "./components/OrderForm.jsx";
 import Footer from "./components/Footer.jsx";
 import FaqDialog from "./components/FaqDialog.jsx";
 
-// plan sections, in page order (plans pick their section with "cat" in data/plans.js)
-const SECTIONS = [
-  { id: "plans", cat: "chatgpt", title: "ChatGPT", sub: "ChatGPT Plus ও Go · 1 মাসের প্ল্যান · Full Warranty সহ" },
-  { id: "claude", cat: "claude", title: "Claude", sub: "Claude Pro, Max ও 1 বছরের প্ল্যান · Full Warranty সহ" },
-  { id: "grok", cat: "grok", title: "Grok AI", sub: "Grok Plus · 1 মাসের প্ল্যান · Full Warranty সহ" },
-  { id: "ytsec", cat: "youtube", title: "YouTube Premium", sub: "বিজ্ঞাপন ছাড়া YouTube · 1 মাসের প্ল্যান · Full Warranty সহ" },
-  { id: "creator", cat: "fliki", title: "Fliki AI", sub: "লেখা থেকে AI ভিডিও · 1 মাসের প্ল্যান · Full Warranty সহ" },
-  { id: "elevenlabs", cat: "elevenlabs", title: "ElevenLabs", sub: "AI ভয়েস, ভয়েসওভার ও ডাবিং · 1 মাসের প্ল্যান · Full Warranty সহ" }
+// services shown as tiles in "Our plans" (plans pick their service with "cat" in data/plans.js)
+const GROUPS = [
+  { id: "chatgpt", cat: "chatgpt", title: "ChatGPT", short: "Plus ও Go", sub: "1 মাসের প্ল্যান" },
+  { id: "claude", cat: "claude", title: "Claude", short: "Pro, Max ও 1 বছরের প্ল্যান", sub: "1 মাস ও 1 বছরের প্ল্যান" },
+  { id: "grok", cat: "grok", title: "Grok AI", short: "Grok Plus + X Premium", sub: "1 মাসের প্ল্যান" },
+  { id: "youtube", cat: "youtube", title: "YouTube Premium", short: "বিজ্ঞাপন ছাড়া YouTube", sub: "1 মাসের প্ল্যান" },
+  { id: "fliki", cat: "fliki", title: "Fliki AI", short: "লেখা থেকে AI ভিডিও", sub: "1 মাসের প্ল্যান" },
+  { id: "elevenlabs", cat: "elevenlabs", title: "ElevenLabs", short: "AI ভয়েস ও ডাবিং", sub: "1 মাসের প্ল্যান" }
 ];
 
 // plans with an "until" date disappear after that date
@@ -66,17 +66,7 @@ export default function App() {
     <>
       <Header openFaq={openFaq} />
       <Hero />
-      {SECTIONS.map(sec => {
-        const items = plans.filter(p => p.cat === sec.cat);
-        if (!items.length) return null;
-        return (
-          <section className="band psec" id={sec.id} key={sec.id}><div className="wrap">
-            <h2 className="sec">{sec.title}</h2>
-            <p className="sub bn">{sec.sub}</p>
-            <div className={"plans pgrid n" + Math.min(items.length, 3)}>{items.map(p => <PlanCard key={p.id} p={p} onOrder={order} />)}</div>
-          </div></section>
-        );
-      })}
+      <PlansSection groups={GROUPS} plans={plans} onOrder={order} />
       <OrderForm planId={planId} setPlanId={setPlanId} openTerms={openTerms} plans={plans} />
       <Footer openFaq={openFaq} openTerms={openTerms} />
       <FaqDialog ref={dlg} close={closeFaq} />
