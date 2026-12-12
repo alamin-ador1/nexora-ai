@@ -10,6 +10,14 @@ import OrderForm from "./components/OrderForm.jsx";
 import Footer from "./components/Footer.jsx";
 import FaqDialog from "./components/FaqDialog.jsx";
 
+// plan sections, in page order (plans pick their section with "cat" in data/plans.js)
+const SECTIONS = [
+  { id: "plans", cat: "chatgpt", title: "ChatGPT", sub: "ChatGPT Plus ও Go · 1 মাসের প্ল্যান · Full Warranty সহ" },
+  { id: "claude", cat: "claude", title: "Claude", sub: "Claude Pro, Max ও 1 বছরের প্ল্যান · Full Warranty সহ" },
+  { id: "grok", cat: "grok", title: "Grok AI", sub: "Grok Plus · 1 মাসের প্ল্যান · Full Warranty সহ" },
+  { id: "ytsec", cat: "youtube", title: "YouTube Premium", sub: "বিজ্ঞাপন ছাড়া YouTube · 1 মাসের প্ল্যান · Full Warranty সহ" }
+];
+
 // plans with an "until" date disappear after that date
 const plans = allPlans.filter(p => !p.until || new Date(p.until).getTime() >= Date.now());
 
@@ -57,16 +65,17 @@ export default function App() {
     <>
       <Header openFaq={openFaq} />
       <Hero />
-      <section className="band" id="plansec"><div className="wrap">
-        <h2 className="sec">Popular plans</h2>
-        <p className="sub bn">1 মাস ও 1 বছরের প্ল্যান · Full Warranty সহ</p>
-        <Carousel id="plans" items={plans.filter(p => !p.cat)} onOrder={order} label="Plan carousel controls" />
-      </div></section>
-      <section className="band" id="ytsec"><div className="wrap">
-        <h2 className="sec">YouTube Premium</h2>
-        <p className="sub bn">বিজ্ঞাপন ছাড়া YouTube · 1 মাসের প্ল্যান · Full Warranty সহ</p>
-        <div className="plans ytgrid" id="plans3">{plans.filter(p => p.cat === "youtube").map(p => <PlanCard key={p.id} p={p} onOrder={order} />)}</div>
-      </div></section>
+      {SECTIONS.map(sec => {
+        const items = plans.filter(p => p.cat === sec.cat);
+        if (!items.length) return null;
+        return (
+          <section className="band psec" id={sec.id} key={sec.id}><div className="wrap">
+            <h2 className="sec">{sec.title}</h2>
+            <p className="sub bn">{sec.sub}</p>
+            <div className={"plans pgrid n" + Math.min(items.length, 3)}>{items.map(p => <PlanCard key={p.id} p={p} onOrder={order} />)}</div>
+          </div></section>
+        );
+      })}
       <section className="band" id="creator"><div className="wrap">
         <h2 className="sec">AI Video &amp; Voice</h2>
         <p className="sub bn">Fliki AI ও ElevenLabs · 1 মাসের প্ল্যান · Full Warranty সহ</p>
